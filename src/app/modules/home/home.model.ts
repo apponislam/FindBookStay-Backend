@@ -1,49 +1,6 @@
 import mongoose, { Schema } from "mongoose";
 import crypto from "crypto";
-import {
-    IHome,
-    HomeSubCategory,
-    TargetTenant,
-    RentType,
-    PriceUnit,
-    ListingStatus,
-    AvailabilityStatus,
-    WeekDay,
-    CancellationPolicy,
-    ITimeRange,
-    IWeeklySchedule,
-    IHomeHighlight,
-    IBookingRules,
-} from "./home.interface";
-
-// Sub-schema: Time Range
-const TimeRangeSchema = new Schema<ITimeRange>(
-    {
-        startTime: { type: String, required: true, trim: true },
-        endTime: { type: String, required: true, trim: true },
-    },
-    { _id: false }
-);
-
-// Sub-schema: Weekly Schedule
-const WeeklyScheduleSchema = new Schema<IWeeklySchedule>(
-    {
-        day: {
-            type: String,
-            enum: Object.values(WeekDay),
-            required: true,
-        },
-        isOpen: {
-            type: Boolean,
-            default: true,
-        },
-        timeSlots: {
-            type: [TimeRangeSchema],
-            default: [],
-        },
-    },
-    { _id: false }
-);
+import { IHome, HomeSubCategory, TargetTenant, GasType, ElectricityType, ParkingType, ListingStatus, AvailabilityStatus, IHomeHighlight, IHomeUtilities } from "./home.interface";
 
 // Sub-schema: Home Highlight
 const HomeHighlightSchema = new Schema<IHomeHighlight>(
@@ -51,24 +8,27 @@ const HomeHighlightSchema = new Schema<IHomeHighlight>(
         title: { type: String, required: true, trim: true },
         description: { type: String, required: true, trim: true },
     },
-    { _id: false }
+    { _id: false },
 );
 
-// Sub-schema: Booking Rules
-const BookingRulesSchema = new Schema<IBookingRules>(
+// Sub-schema: Utilities & Bills
+const HomeUtilitiesSchema = new Schema<IHomeUtilities>(
     {
-        requiresApproval: { type: Boolean, default: false },
-        advanceBookingHours: { type: Number, default: 0 },
-        cancellationWindowHours: { type: Number, default: 24 },
-        cancellationPolicy: {
+        gasType: {
             type: String,
-            enum: Object.values(CancellationPolicy),
-            default: CancellationPolicy.MODERATE,
+            enum: Object.values(GasType),
+            default: GasType.LINE_GAS,
         },
-        allowSameDayBooking: { type: Boolean, default: true },
-        minimumAdvancePayment: { type: Number, default: 0 },
+        electricityType: {
+            type: String,
+            enum: Object.values(ElectricityType),
+            default: ElectricityType.PREPAID,
+        },
+        waterBillIncluded: { type: Boolean, default: false },
+        gasBillIncluded: { type: Boolean, default: false },
+        internetIncluded: { type: Boolean, default: false },
     },
-    { _id: false }
+    { _id: false },
 );
 
 // Sub-schema: Location with 2dsphere GeoJSON
@@ -77,7 +37,8 @@ const LocationSchema = new Schema(
         address: { type: String, required: [true, "Street address is required."], trim: true },
         area: { type: String, required: [true, "Neighborhood or area is required."], trim: true },
         city: { type: String, required: [true, "City is required."], trim: true },
-        state: { type: String, trim: true },
+        district: { type: String, trim: true },
+        division: { type: String, trim: true },
         zipCode: { type: String, trim: true },
         country: { type: String, default: "Bangladesh", trim: true },
         geo: {
@@ -93,10 +54,10 @@ const LocationSchema = new Schema(
             },
         },
     },
-    { _id: false }
+    { _id: false },
 );
 
-// Main Home Schema
+// Main Home Schema (Monthly Residential Rentals)
 const HomeSchema = new Schema<IHome>(
     {
         createdBy: {
@@ -112,6 +73,11 @@ const HomeSchema = new Schema<IHome>(
             type: String,
             enum: Object.values(HomeSubCategory),
             required: [true, "Home subCategory is required."],
+        },
+        targetTenant: {
+            type: String,
+            enum: Object.values(TargetTenant),
+            default: TargetTenant.ANY,
         },
         title: {
             type: String,
@@ -149,39 +115,41 @@ const HomeSchema = new Schema<IHome>(
             type: String,
             trim: true,
         },
-        virtualTourUrl: {
-            type: String,
-            trim: true,
-        },
+
+        // Monthly rent & charges
         price: {
             type: Number,
-            required: [true, "Rental price is required."],
-            min: [0, "Price cannot be negative."],
+            required: [true, "Monthly rent amount is required."],
+            min: [0, "Monthly rent cannot be negative."],
         },
         originalPrice: {
             type: Number,
-            min: [0, "Original price cannot be negative."],
+            min: [0, "Original rent cannot be negative."],
         },
-        priceUnit: {
-            type: String,
-            enum: Object.values(PriceUnit),
-            default: PriceUnit.PER_MONTH,
-        },
-        currency: {
-            type: String,
-            default: "BDT",
-            uppercase: true,
-            trim: true,
+        serviceCharge: {
+            type: Number,
+            default: 0,
+            min: [0, "Service charge cannot be negative."],
         },
         securityDeposit: {
             type: Number,
             default: 0,
-            min: 0,
+            min: [0, "Security deposit cannot be negative."],
+        },
+        advanceMonths: {
+            type: Number,
+            default: 1,
+            min: [0, "Advance months cannot be negative."],
         },
         isNegotiable: {
             type: Boolean,
             default: false,
         },
+        utilities: {
+            type: HomeUtilitiesSchema,
+            default: () => ({}),
+        },
+
         location: {
             type: LocationSchema,
             required: [true, "Location details are required."],
@@ -191,11 +159,46 @@ const HomeSchema = new Schema<IHome>(
             required: [true, "Contact phone number is required."],
             trim: true,
         },
+        contactWhatsApp: {
+            type: String,
+            trim: true,
+        },
         contactEmail: {
             type: String,
             lowercase: true,
             trim: true,
         },
+
+        // Flat / Room specifications
+        sizeSqFt: { type: Number, min: 0, default: null },
+        bedrooms: { type: Number, default: 1, min: 0 },
+        bathrooms: { type: Number, default: 1, min: 0 },
+        balconies: { type: Number, default: 0, min: 0 },
+        hasDrawingRoom: { type: Boolean, default: false },
+        hasDiningRoom: { type: Boolean, default: false },
+        kitchenCount: { type: Number, default: 1, min: 0 },
+        floorLevel: { type: Number },
+        totalFloors: { type: Number, min: 1 },
+        totalSeats: { type: Number, min: 1 },
+        availableSeats: { type: Number, min: 0 },
+
+        // Facilities & lifestyle
+        isOwner: { type: Boolean, default: true },
+        isFurnished: { type: Boolean, default: false },
+        attachedBath: { type: Boolean, default: false },
+        hasLift: { type: Boolean, default: false },
+        hasGenerator: { type: Boolean, default: false },
+        parkingType: {
+            type: String,
+            enum: Object.values(ParkingType),
+            default: ParkingType.NONE,
+        },
+        hasCCTV: { type: Boolean, default: false },
+        hasSecurityGuard: { type: Boolean, default: false },
+        mealSystemAvailable: { type: Boolean, default: false },
+        petsAllowed: { type: Boolean, default: false },
+        smokingAllowed: { type: Boolean, default: false },
+
         amenities: {
             type: [String],
             default: [],
@@ -208,37 +211,12 @@ const HomeSchema = new Schema<IHome>(
             type: [String],
             default: [],
         },
-        bookingEnabled: {
-            type: Boolean,
-            default: true,
-        },
-        bookingRules: BookingRulesSchema,
 
-        // Home-specific attributes
-        isOwner: { type: Boolean, default: true },
-        targetTenant: {
-            type: String,
-            enum: Object.values(TargetTenant),
-            default: TargetTenant.ANY,
-        },
-        rentType: {
-            type: String,
-            enum: Object.values(RentType),
-            default: RentType.FULL_FLAT,
-        },
-        bedrooms: { type: Number, min: 0 },
-        bathrooms: { type: Number, min: 0 },
-        balconies: { type: Number, min: 0 },
-        floorLevel: { type: Number },
-        totalFloors: { type: Number },
-        isFurnished: { type: Boolean, default: false },
-        attachedBath: { type: Boolean, default: false },
-        mealSystemAvailable: { type: Boolean, default: false },
-        parkingSpaces: { type: Number, default: 0 },
-        minimumLeaseMonths: { type: Number, default: 1 },
+        // Lease & visiting details
         availableFrom: { type: Date, default: Date.now },
-        viewingAvailable: { type: Boolean, default: true },
-        viewingSchedule: { type: [WeeklyScheduleSchema], default: [] },
+        minimumLeaseMonths: { type: Number, default: 1, min: 1 },
+        noticePeriodMonths: { type: Number, default: 1, min: 0 },
+        preferredViewingTime: { type: String, trim: true },
 
         // Moderation & status
         status: {
@@ -310,7 +288,7 @@ const HomeSchema = new Schema<IHome>(
     {
         timestamps: true,
         versionKey: false,
-    }
+    },
 );
 
 // Property number, slug generator & featured image helper
@@ -346,14 +324,13 @@ HomeSchema.pre("validate", async function () {
     }
 });
 
-// Indexes for High Performance Queries (Never duplicate single field indexes with compound indexes)
+// Indexes for High Performance Queries
 HomeSchema.index({ "location.geo": "2dsphere" });
 HomeSchema.index({ slug: 1 }, { unique: true });
 HomeSchema.index({ propertyNumber: 1 }, { unique: true, sparse: true });
 
 HomeSchema.index({ status: 1, isDeleted: 1, isFeatured: -1, createdAt: -1 });
-HomeSchema.index({ subCategory: 1, status: 1, isDeleted: 1 });
-HomeSchema.index({ rentType: 1, targetTenant: 1, status: 1, isDeleted: 1 });
+HomeSchema.index({ subCategory: 1, targetTenant: 1, status: 1, isDeleted: 1 });
 HomeSchema.index({ status: 1, isDeleted: 1, price: 1 });
 HomeSchema.index({ "location.city": 1, status: 1, isDeleted: 1 });
 HomeSchema.index({ "location.city": 1, "location.area": 1 });
@@ -373,4 +350,3 @@ HomeSchema.index({
 });
 
 export const HomeModel = mongoose.model<IHome>("Home", HomeSchema, "homes");
-

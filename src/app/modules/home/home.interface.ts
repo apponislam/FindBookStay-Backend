@@ -5,26 +5,36 @@ export enum HomeSubCategory {
     BACHELOR_SEAT = "BACHELOR_SEAT",
     SINGLE_ROOM = "SINGLE_ROOM",
     SUBLET = "SUBLET",
+    STUDIO_APARTMENT = "STUDIO_APARTMENT",
+    HOSTEL = "HOSTEL",
 }
 
 export enum TargetTenant {
     FAMILY = "FAMILY",
     BACHELOR_MALE = "BACHELOR_MALE",
     BACHELOR_FEMALE = "BACHELOR_FEMALE",
+    STUDENT = "STUDENT",
+    JOB_HOLDER = "JOB_HOLDER",
     ANY = "ANY",
 }
 
-export enum RentType {
-    FULL_FLAT = "FULL_FLAT",
-    SINGLE_ROOM = "SINGLE_ROOM",
-    BACHELOR_SEAT = "BACHELOR_SEAT",
-    SUBLET = "SUBLET",
+export enum GasType {
+    LINE_GAS = "LINE_GAS",
+    CYLINDER = "CYLINDER",
+    NONE = "NONE",
 }
 
-export enum PriceUnit {
-    PER_MONTH = "PER_MONTH",
-    PER_DAY = "PER_DAY",
-    TOTAL = "TOTAL",
+export enum ElectricityType {
+    PREPAID = "PREPAID",
+    POSTPAID = "POSTPAID",
+    INCLUDED = "INCLUDED",
+}
+
+export enum ParkingType {
+    NONE = "NONE",
+    BIKE = "BIKE",
+    CAR = "CAR",
+    BOTH = "BOTH",
 }
 
 export enum ListingStatus {
@@ -41,45 +51,17 @@ export enum AvailabilityStatus {
     RENTED = "RENTED",
 }
 
-export enum WeekDay {
-    MONDAY = "MONDAY",
-    TUESDAY = "TUESDAY",
-    WEDNESDAY = "WEDNESDAY",
-    THURSDAY = "THURSDAY",
-    FRIDAY = "FRIDAY",
-    SATURDAY = "SATURDAY",
-    SUNDAY = "SUNDAY",
-}
-
-export enum CancellationPolicy {
-    FLEXIBLE = "FLEXIBLE",
-    MODERATE = "MODERATE",
-    STRICT = "STRICT",
-}
-
-export interface ITimeRange {
-    startTime: string;
-    endTime: string;
-}
-
-export interface IWeeklySchedule {
-    day: WeekDay;
-    isOpen: boolean;
-    timeSlots: ITimeRange[];
-}
-
 export interface IHomeHighlight {
     title: string;
     description: string;
 }
 
-export interface IBookingRules {
-    requiresApproval?: boolean;
-    advanceBookingHours?: number;
-    cancellationWindowHours?: number;
-    cancellationPolicy?: CancellationPolicy;
-    allowSameDayBooking?: boolean;
-    minimumAdvancePayment?: number;
+export interface IHomeUtilities {
+    gasType?: GasType;
+    electricityType?: ElectricityType;
+    waterBillIncluded?: boolean;
+    gasBillIncluded?: boolean;
+    internetIncluded?: boolean;
 }
 
 export interface IHome {
@@ -88,6 +70,7 @@ export interface IHome {
     owner?: Types.ObjectId;
 
     subCategory: HomeSubCategory;
+    targetTenant: TargetTenant;
     title: string;
     slug: string;
     propertyNumber: string;
@@ -97,20 +80,22 @@ export interface IHome {
     images: string[];
     featuredImage?: string;
     videoUrl?: string;
-    virtualTourUrl?: string;
 
+    // Monthly rent & charges (BDT)
     price: number;
     originalPrice?: number;
-    priceUnit: PriceUnit;
-    currency: string;
+    serviceCharge?: number;
     securityDeposit?: number;
+    advanceMonths?: number;
     isNegotiable?: boolean;
+    utilities?: IHomeUtilities;
 
     location: {
         address: string;
         area: string;
         city: string;
-        state?: string;
+        district?: string;
+        division?: string;
         zipCode?: string;
         country: string;
         geo: {
@@ -120,39 +105,50 @@ export interface IHome {
     };
 
     contactPhone: string;
+    contactWhatsApp?: string;
     contactEmail?: string;
+
+    // Flat / Room specifications
+    sizeSqFt?: number | null;
+    bedrooms: number;
+    bathrooms: number;
+    balconies?: number;
+    hasDrawingRoom?: boolean;
+    hasDiningRoom?: boolean;
+    kitchenCount?: number;
+    floorLevel?: number;
+    totalFloors?: number;
+    totalSeats?: number;
+    availableSeats?: number;
+
+    // Facilities & lifestyle
+    isOwner: boolean;
+    isFurnished?: boolean;
+    attachedBath?: boolean;
+    hasLift?: boolean;
+    hasGenerator?: boolean;
+    parkingType?: ParkingType;
+    hasCCTV?: boolean;
+    hasSecurityGuard?: boolean;
+    mealSystemAvailable?: boolean;
+    petsAllowed?: boolean;
+    smokingAllowed?: boolean;
 
     amenities: string[];
     rules?: string[];
     nearbyPlaces?: string[];
 
-    bookingEnabled: boolean;
-    bookingRules?: IBookingRules;
-
-    // Home-specific attributes
-    isOwner: boolean;
-    targetTenant: TargetTenant;
-    rentType: RentType;
-    bedrooms?: number;
-    bathrooms?: number;
-    balconies?: number;
-    floorLevel?: number;
-    totalFloors?: number;
-    isFurnished?: boolean;
-    attachedBath?: boolean;
-    mealSystemAvailable?: boolean;
-    parkingSpaces?: number;
-    minimumLeaseMonths?: number;
+    // Lease & visiting details
     availableFrom: Date;
-    viewingAvailable?: boolean;
-    viewingSchedule?: IWeeklySchedule[];
+    minimumLeaseMonths?: number;
+    noticePeriodMonths?: number;
+    preferredViewingTime?: string;
 
     // Moderation & status
     status: ListingStatus;
     availabilityStatus: AvailabilityStatus;
     isVerified: boolean;
     isFeatured: boolean;
-    isFavorite?: boolean;
 
     viewsCount: number;
     favoritesCount: number;
@@ -171,4 +167,3 @@ export interface IHome {
     createdAt?: Date;
     updatedAt?: Date;
 }
-

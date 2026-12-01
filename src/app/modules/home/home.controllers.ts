@@ -17,10 +17,7 @@ const createHome = catchAsync(async (req: Request, res: Response) => {
     sendResponse(res, {
         statusCode: httpStatus.CREATED,
         success: true,
-        message:
-            userRole === "ADMIN"
-                ? "Home listing published and activated successfully."
-                : "Home listing submitted successfully. It will be reviewed by our team shortly.",
+        message: userRole === "ADMIN" ? "Home listing published and activated successfully." : "Home listing submitted successfully. It will be reviewed by our team shortly.",
         data: result,
     });
 });
@@ -161,10 +158,7 @@ const approveOrRejectHome = catchAsync(async (req: Request, res: Response) => {
     sendResponse(res, {
         statusCode: httpStatus.OK,
         success: true,
-        message:
-            req.body.action === "APPROVE"
-                ? "Home listing approved and published successfully."
-                : "Home listing rejected.",
+        message: req.body.action === "APPROVE" ? "Home listing approved and published successfully." : "Home listing rejected.",
         data: result,
     });
 });
@@ -207,4 +201,3 @@ export const homeControllers = {
     toggleFeatureStatus,
     toggleVerification,
 };
-

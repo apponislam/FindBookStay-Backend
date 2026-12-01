@@ -255,6 +255,7 @@ export const uploadListingImages = (req: Request, res: Response, next: NextFunct
             const jsonFields = [
                 "location",
                 "highlights",
+                "utilities",
                 "amenities",
                 "rules",
                 "nearbyPlaces",
@@ -282,15 +283,59 @@ export const uploadListingImages = (req: Request, res: Response, next: NextFunct
             }
 
             // Convert numeric/boolean strings in form-data
-            const numericFields = ["price", "originalPrice", "securityDeposit"];
+            const numericFields = [
+                "price",
+                "originalPrice",
+                "serviceCharge",
+                "securityDeposit",
+                "advanceMonths",
+                "sizeSqFt",
+                "bedrooms",
+                "bathrooms",
+                "balconies",
+                "kitchenCount",
+                "floorLevel",
+                "totalFloors",
+                "totalSeats",
+                "availableSeats",
+                "minimumLeaseMonths",
+                "noticePeriodMonths",
+            ];
             for (const numField of numericFields) {
                 if (req.body[numField] !== undefined && typeof req.body[numField] === "string") {
-                    const parsedNum = Number(req.body[numField]);
-                    if (!isNaN(parsedNum)) req.body[numField] = parsedNum;
+                    const trimmed = req.body[numField].trim();
+                    const lower = trimmed.toLowerCase();
+                    if (trimmed === "" || lower === "none" || lower === "null") {
+                        if (numField === "sizeSqFt") {
+                            req.body[numField] = null;
+                        } else {
+                            delete req.body[numField];
+                        }
+                    } else {
+                        const parsedNum = Number(trimmed);
+                        if (!isNaN(parsedNum)) req.body[numField] = parsedNum;
+                    }
                 }
             }
 
-            const booleanFields = ["isNegotiable", "bookingEnabled", "isFeatured", "isVerified"];
+            const booleanFields = [
+                "isNegotiable",
+                "bookingEnabled",
+                "isFeatured",
+                "isVerified",
+                "isOwner",
+                "isFurnished",
+                "attachedBath",
+                "hasLift",
+                "hasGenerator",
+                "hasCCTV",
+                "hasSecurityGuard",
+                "hasDrawingRoom",
+                "hasDiningRoom",
+                "mealSystemAvailable",
+                "petsAllowed",
+                "smokingAllowed",
+            ];
             for (const boolField of booleanFields) {
                 if (typeof req.body[boolField] === "string") {
                     req.body[boolField] = req.body[boolField] === "true";

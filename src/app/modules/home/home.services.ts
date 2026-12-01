@@ -2,7 +2,7 @@ import { Types } from "mongoose";
 import httpStatus from "http-status";
 import crypto from "crypto";
 import ApiError from "../../../errors/ApiError";
-import { IHome, ListingStatus, AvailabilityStatus, RentType, TargetTenant, HomeSubCategory } from "./home.interface";
+import { IHome, ListingStatus, AvailabilityStatus } from "./home.interface";
 import { HomeModel } from "./home.model";
 import { FavoriteModel } from "../favorite/favorite.model";
 import { UserModel } from "../auth/auth.model";
@@ -28,7 +28,12 @@ const toBoolean = (val: any): boolean | undefined => {
     return undefined;
 };
 
-const createHome = async (userId: string, userRole: string, payload: Partial<IHome> & { homeDetails?: Record<string, any> }, meta?: { ip?: string; userAgent?: string }) => {
+const createHome = async (
+    userId: string,
+    userRole: string,
+    payload: Partial<IHome> & { homeDetails?: Record<string, any> },
+    meta?: { ip?: string; userAgent?: string }
+) => {
     const creatorId = new Types.ObjectId(userId);
     const ownerId = payload.owner ? new Types.ObjectId(payload.owner as any) : creatorId;
 
@@ -55,9 +60,18 @@ const createHome = async (userId: string, userRole: string, payload: Partial<IHo
     const { homeDetails, ...restPayload } = payload;
     const flattenedDetails = homeDetails || {};
 
+    const rawSize = restPayload.sizeSqFt ?? flattenedDetails.sizeSqFt;
+    const normalizedSizeSqFt =
+        rawSize === undefined ||
+        rawSize === null ||
+        (typeof rawSize === "string" && ["", "none", "null"].includes((rawSize as string).trim().toLowerCase()))
+            ? null
+            : Number(rawSize);
+
     const homeData: Partial<IHome> = {
         ...flattenedDetails,
         ...restPayload,
+        sizeSqFt: isNaN(normalizedSizeSqFt as number) ? null : normalizedSizeSqFt,
         createdBy: creatorId,
         owner: ownerId,
         slug,
@@ -118,8 +132,10 @@ const getAllHomes = async (filters: Record<string, any>, reqUser?: { _id?: strin
 
     if (filters.availabilityStatus) query.availabilityStatus = filters.availabilityStatus;
     if (filters.subCategory) query.subCategory = filters.subCategory;
-    if (filters.rentType) query.rentType = filters.rentType;
     if (filters.targetTenant) query.targetTenant = filters.targetTenant;
+    if (filters.parkingType) query.parkingType = filters.parkingType;
+    if (filters.gasType) query["utilities.gasType"] = filters.gasType;
+    if (filters.electricityType) query["utilities.electricityType"] = filters.electricityType;
 
     if (filters.bedrooms !== undefined && filters.bedrooms !== "") {
         query.bedrooms = Number(filters.bedrooms);
@@ -128,20 +144,27 @@ const getAllHomes = async (filters: Record<string, any>, reqUser?: { _id?: strin
         query.bathrooms = Number(filters.bathrooms);
     }
 
-    const isFurnished = toBoolean(filters.isFurnished);
-    if (isFurnished !== undefined) query.isFurnished = isFurnished;
+    const booleanFilters = [
+        "isFurnished",
+        "attachedBath",
+        "hasLift",
+        "hasGenerator",
+        "hasCCTV",
+        "hasSecurityGuard",
+        "hasDrawingRoom",
+        "hasDiningRoom",
+        "mealSystemAvailable",
+        "petsAllowed",
+        "isFeatured",
+        "isVerified",
+    ];
 
-    const attachedBath = toBoolean(filters.attachedBath);
-    if (attachedBath !== undefined) query.attachedBath = attachedBath;
-
-    const mealSystemAvailable = toBoolean(filters.mealSystemAvailable);
-    if (mealSystemAvailable !== undefined) query.mealSystemAvailable = mealSystemAvailable;
-
-    const isFeatured = toBoolean(filters.isFeatured);
-    if (isFeatured !== undefined) query.isFeatured = isFeatured;
-
-    const isVerified = toBoolean(filters.isVerified);
-    if (isVerified !== undefined) query.isVerified = isVerified;
+    for (const key of booleanFilters) {
+        const parsed = toBoolean(filters[key]);
+        if (parsed !== undefined) {
+            query[key] = parsed;
+        }
+    }
 
     if (filters.city) {
         query["location.city"] = { $regex: new RegExp(`^${filters.city.trim()}$`, "i") };
@@ -157,6 +180,16 @@ const getAllHomes = async (filters: Record<string, any>, reqUser?: { _id?: strin
         }
         if (filters.maxPrice !== undefined && filters.maxPrice !== "") {
             query.price.$lte = Number(filters.maxPrice);
+        }
+    }
+
+    if (filters.minSize !== undefined || filters.maxSize !== undefined) {
+        query.sizeSqFt = {};
+        if (filters.minSize !== undefined && filters.minSize !== "") {
+            query.sizeSqFt.$gte = Number(filters.minSize);
+        }
+        if (filters.maxSize !== undefined && filters.maxSize !== "") {
+            query.sizeSqFt.$lte = Number(filters.maxSize);
         }
     }
 
@@ -280,7 +313,11 @@ const getMyHomes = async (userId: string, filters: Record<string, any>) => {
     };
 };
 
-const getHomeByIdOrSlug = async (idOrSlug: string, reqUser?: { _id?: string; role?: string }, meta?: { ip?: string; userAgent?: string; visitorId?: string }) => {
+const getHomeByIdOrSlug = async (
+    idOrSlug: string,
+    reqUser?: { _id?: string; role?: string },
+    _meta?: { ip?: string; userAgent?: string; visitorId?: string }
+) => {
     const isObjectId = Types.ObjectId.isValid(idOrSlug);
     const filter: Record<string, any> = { isDeleted: false };
 
@@ -320,7 +357,13 @@ const getHomeByIdOrSlug = async (idOrSlug: string, reqUser?: { _id?: string; rol
     return { ...home, isFavorite };
 };
 
-const updateHome = async (id: string, userId: string, userRole: string, payload: Partial<IHome> & { homeDetails?: Record<string, any> }, meta?: { ip?: string; userAgent?: string }) => {
+const updateHome = async (
+    id: string,
+    userId: string,
+    userRole: string,
+    payload: Partial<IHome> & { homeDetails?: Record<string, any> },
+    meta?: { ip?: string; userAgent?: string }
+) => {
     const home = await HomeModel.findOne({ _id: id, isDeleted: false });
     if (!home) {
         throw new ApiError(httpStatus.NOT_FOUND, "Home listing not found.");
@@ -333,7 +376,18 @@ const updateHome = async (id: string, userId: string, userRole: string, payload:
     }
 
     const { homeDetails, ...restPayload } = payload;
-    const flattened = { ...(homeDetails || {}), ...restPayload };
+    const flattened: Record<string, any> = { ...(homeDetails || {}), ...restPayload };
+
+    if ("sizeSqFt" in flattened) {
+        const rawSize = flattened.sizeSqFt;
+        if (
+            rawSize === undefined ||
+            rawSize === null ||
+            (typeof rawSize === "string" && ["", "none", "null"].includes(rawSize.trim().toLowerCase()))
+        ) {
+            flattened.sizeSqFt = null;
+        }
+    }
 
     if (flattened.title && flattened.title !== home.title && !flattened.slug) {
         const baseSlug = flattened.title
@@ -461,7 +515,7 @@ const approveOrRejectHome = async (
         message: isApprove
             ? `Your home listing "${home.title}" has been reviewed and approved.`
             : `Your home listing "${home.title}" was rejected: ${home.rejectionReason}`,
-        type: isApprove ? "LISTING_APPROVED" as any : "LISTING_REJECTED" as any,
+        type: isApprove ? ("LISTING_APPROVED" as any) : ("LISTING_REJECTED" as any),
         data: { homeId: home._id.toString() },
     }).catch((err) => console.error("⚠️ [Notification Error]:", err));
 

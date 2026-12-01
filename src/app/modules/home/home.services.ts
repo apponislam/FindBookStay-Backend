@@ -10,6 +10,7 @@ import { activityLogServices } from "../activityLog/activityLog.services";
 import { homeRedis } from "./home.redis";
 import { notificationServices } from "../notification/notification.services";
 import { lastViewedServices } from "../lastViewed/lastViewed.services";
+import { getStartOfTodayUTC } from "../../jobs/homeExpiration.job";
 
 const syncUserHomeFlag = async (userId: Types.ObjectId) => {
     try {
@@ -26,6 +27,26 @@ const toBoolean = (val: any): boolean | undefined => {
     if (str === "true" || str === "1") return true;
     if (str === "false" || str === "0") return false;
     return undefined;
+};
+
+const validateAvailableFromDate = (rawDate: any): Date | undefined => {
+    if (rawDate === undefined || rawDate === null || rawDate === "") {
+        return undefined;
+    }
+
+    const parsed = rawDate instanceof Date ? rawDate : new Date(rawDate);
+    if (isNaN(parsed.getTime())) {
+        throw new ApiError(httpStatus.BAD_REQUEST, "Invalid availableFrom date format.");
+    }
+
+    if (parsed < getStartOfTodayUTC()) {
+        throw new ApiError(
+            httpStatus.BAD_REQUEST,
+            "Available from date cannot be in the past. Please choose today or a future date."
+        );
+    }
+
+    return parsed;
 };
 
 const createHome = async (
@@ -68,10 +89,15 @@ const createHome = async (
             ? null
             : Number(rawSize);
 
+    const validatedAvailableFrom = validateAvailableFromDate(
+        restPayload.availableFrom ?? flattenedDetails.availableFrom
+    );
+
     const homeData: Partial<IHome> = {
         ...flattenedDetails,
         ...restPayload,
         sizeSqFt: isNaN(normalizedSizeSqFt as number) ? null : normalizedSizeSqFt,
+        availableFrom: validatedAvailableFrom || new Date(),
         createdBy: creatorId,
         owner: ownerId,
         slug,
@@ -336,6 +362,19 @@ const getHomeByIdOrSlug = async (
         throw new ApiError(httpStatus.NOT_FOUND, "Home listing not found.");
     }
 
+    if (
+        home.availabilityStatus === AvailabilityStatus.AVAILABLE &&
+        home.availableFrom &&
+        new Date(home.availableFrom) < getStartOfTodayUTC()
+    ) {
+        await HomeModel.updateOne(
+            { _id: home._id },
+            { $set: { availabilityStatus: AvailabilityStatus.EXPIRED } }
+        );
+        home.availabilityStatus = AvailabilityStatus.EXPIRED;
+        homeRedis.invalidateHome(home._id.toString(), home.slug, home.propertyNumber);
+    }
+
     // Atomically increment views count if viewer is not the creator or admin
     const viewerId = reqUser?._id;
     const isOwnerOrAdmin = viewerId === (home.createdBy as any)?._id?.toString() || reqUser?.role === "ADMIN";
@@ -386,6 +425,18 @@ const updateHome = async (
             (typeof rawSize === "string" && ["", "none", "null"].includes(rawSize.trim().toLowerCase()))
         ) {
             flattened.sizeSqFt = null;
+        }
+    }
+
+    if ("availableFrom" in flattened) {
+        const validatedAvailableFrom = validateAvailableFromDate(flattened.availableFrom);
+        if (validatedAvailableFrom) {
+            flattened.availableFrom = validatedAvailableFrom;
+            if (home.availabilityStatus === AvailabilityStatus.EXPIRED && !flattened.availabilityStatus) {
+                flattened.availabilityStatus = AvailabilityStatus.AVAILABLE;
+            }
+        } else {
+            delete flattened.availableFrom;
         }
     }
 

@@ -48,6 +48,32 @@ const optionalSizeSqFtSchema = z.preprocess((val) => {
     return val;
 }, z.number().min(0).nullable().optional());
 
+const availableFromValidationSchema = z.preprocess(
+    (val) => (typeof val === "string" && val.trim() === "" ? undefined : val),
+    z
+        .union([z.string(), z.date()])
+        .optional()
+        .refine(
+            (val) => {
+                if (val === undefined) return true;
+                const parsed = val instanceof Date ? val : new Date(val);
+                return !isNaN(parsed.getTime());
+            },
+            { message: "Invalid availableFrom date format." },
+        )
+        .refine(
+            (val) => {
+                if (val === undefined) return true;
+                const parsed = val instanceof Date ? val : new Date(val);
+                if (isNaN(parsed.getTime())) return true;
+                const now = new Date();
+                const startOfTodayUTC = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+                return parsed >= startOfTodayUTC;
+            },
+            { message: "Available from date cannot be in the past. Please choose today or a future date." },
+        ),
+);
+
 const createHomeZodSchema = z.object({
     owner: z.string().optional(),
     subCategory: z.nativeEnum(HomeSubCategory, { message: "Invalid home subCategory." }),
@@ -104,7 +130,7 @@ const createHomeZodSchema = z.object({
     nearbyPlaces: z.array(z.string()).optional(),
 
     // Lease & visiting details
-    availableFrom: z.union([z.string(), z.date()]).optional(),
+    availableFrom: availableFromValidationSchema,
     minimumLeaseMonths: z.number().min(1).optional(),
     noticePeriodMonths: z.number().min(0).optional(),
     preferredViewingTime: z.string().max(120).optional(),
@@ -163,7 +189,7 @@ const updateHomeZodSchema = z.object({
     rules: z.array(z.string()).optional(),
     nearbyPlaces: z.array(z.string()).optional(),
 
-    availableFrom: z.union([z.string(), z.date()]).optional(),
+    availableFrom: availableFromValidationSchema,
     minimumLeaseMonths: z.number().min(1).optional(),
     noticePeriodMonths: z.number().min(0).optional(),
     preferredViewingTime: z.string().max(120).optional(),
@@ -172,7 +198,7 @@ const updateHomeZodSchema = z.object({
 
 const updateAvailabilityStatusZodSchema = z.object({
     availabilityStatus: z.nativeEnum(AvailabilityStatus, {
-        message: "Invalid availability status. Must be AVAILABLE, BOOKED, or RENTED.",
+        message: "Invalid availability status. Must be AVAILABLE, BOOKED, RENTED, or EXPIRED.",
     }),
 });
 

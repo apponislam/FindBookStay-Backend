@@ -6,6 +6,7 @@ import mongoose from "mongoose";
 import http from "http";
 import config from "./app/config";
 import { seedAdmin } from "./app/modules/auth/auth.seed";
+import { initJobs, stopJobs } from "./app/jobs";
 import { initSocket } from "./utils/socket";
 
 let server: Server;
@@ -19,6 +20,7 @@ async function main() {
         initSocket(server);
 
         seedAdmin();
+        initJobs();
 
         server.listen(Number(config.port), config.ip, () => {
             console.log(`✅ App listening on port ${config.port} on ${config.ip}`);
@@ -33,6 +35,8 @@ main();
 const shutdown = (error?: any, exitCode = 1, signal?: string) => {
     if (error) console.error(`❌ ${signal || "Error"} detected:`, error);
     else if (signal) console.log(`⚠️ ${signal} received. Shutting down gracefully...`);
+
+    stopJobs();
 
     if (server && server.listening) {
         server.close(async () => {

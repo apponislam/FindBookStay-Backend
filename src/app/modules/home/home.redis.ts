@@ -96,6 +96,18 @@ const invalidateHome = async (id: string, slug?: string, propertyNumber?: string
     }
 };
 
+const invalidateAllHomeLists = async (): Promise<void> => {
+    try {
+        await redis.del(KEYS.stats());
+        await Promise.all([
+            scanAndDelete("home:featured:*"),
+            scanAndDelete("home:search:*"),
+        ]);
+    } catch (err) {
+        console.error("[Redis] Error during bulk Home cache invalidation:", err);
+    }
+};
+
 const getCachedSearch = async (hash: string): Promise<{ data: any[]; meta: any } | null> => {
     return getCache<{ data: any[]; meta: any }>(KEYS.search(hash));
 };
@@ -124,6 +136,7 @@ export const homeRedis = {
     getCachedHome,
     setCachedHome,
     invalidateHome,
+    invalidateAllHomeLists,
     getCachedSearch,
     setCachedSearch,
     getCachedFeaturedHomes,

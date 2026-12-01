@@ -335,6 +335,7 @@ HomeSchema.index({ status: 1, isDeleted: 1, price: 1 });
 HomeSchema.index({ "location.city": 1, status: 1, isDeleted: 1 });
 HomeSchema.index({ "location.city": 1, "location.area": 1 });
 HomeSchema.index({ status: 1, availabilityStatus: 1, isDeleted: 1 });
+HomeSchema.index({ availabilityStatus: 1, availableFrom: 1, isDeleted: 1 });
 HomeSchema.index({ isVerified: 1, status: 1, isDeleted: 1 });
 HomeSchema.index({ status: 1, isDeleted: 1, ratingAverage: -1 });
 HomeSchema.index({ createdBy: 1, isDeleted: 1 });

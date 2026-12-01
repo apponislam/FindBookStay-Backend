@@ -49,6 +49,7 @@ export enum AvailabilityStatus {
     AVAILABLE = "AVAILABLE",
     BOOKED = "BOOKED",
     RENTED = "RENTED",
+    EXPIRED = "EXPIRED",
 }
 
 export interface IHomeHighlight {

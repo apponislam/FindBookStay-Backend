@@ -13,7 +13,6 @@ export const activityLogPaths = {
                 { name: "module", in: "query", schema: { $ref: "#/components/schemas/ActivityLogModule" } },
                 { name: "action", in: "query", schema: { type: "string" } },
                 { name: "status", in: "query", schema: { $ref: "#/components/schemas/ActivityLogStatus" } },
-                { name: "userId", in: "query", schema: { type: "string" } },
                 { name: "startDate", in: "query", schema: { type: "string", format: "date" } },
                 { name: "endDate", in: "query", schema: { type: "string", format: "date" } },
             ],

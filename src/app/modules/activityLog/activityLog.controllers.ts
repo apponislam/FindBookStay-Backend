@@ -35,7 +35,6 @@ const getMyLogs = catchAsync(async (req: Request, res: Response) => {
 const getAllLogs = catchAsync(async (req: Request, res: Response) => {
     const filters = {
         search: req.query.search as string,
-        userId: req.query.userId as string,
         action: req.query.action as string,
         module: req.query.module as string,
         status: req.query.status as string,

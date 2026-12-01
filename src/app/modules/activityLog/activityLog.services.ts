@@ -136,10 +136,6 @@ const getAllLogs = async (filters: IActivityLogFilter, pagination: IPaginationOp
 
     const query: any = {};
 
-    if (filters.userId && Types.ObjectId.isValid(filters.userId)) {
-        query.user = new Types.ObjectId(filters.userId);
-    }
-
     if (filters.action) {
         query.action = { $regex: filters.action, $options: "i" };
     }

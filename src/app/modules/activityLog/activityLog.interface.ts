@@ -32,7 +32,6 @@ export interface IActivityLog {
 
 export interface IActivityLogFilter {
     search?: string;
-    userId?: string;
     module?: string;
     action?: string;
     status?: string;

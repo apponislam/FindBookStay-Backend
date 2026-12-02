@@ -26,31 +26,13 @@ router.delete("/:id/sessions/:deviceId", auth, authorize(["ADMIN"]), userControl
 router.post("/:id/sessions/terminate-all", auth, authorize(["ADMIN"]), userControllers.terminateAllUserSessions);
 
 // Disable or Enable user account with reason note (Admin only)
-router.patch(
-    "/:id/status",
-    auth,
-    authorize(["ADMIN"]),
-    validateRequest(userValidations.updateUserStatusZodSchema),
-    userControllers.updateUserStatus
-);
+router.patch("/:id/status", auth, authorize(["ADMIN"]), validateRequest(userValidations.updateUserStatusZodSchema), userControllers.updateUserStatus);
 
 // Force change user password (Admin only)
-router.patch(
-    "/:id/password",
-    auth,
-    authorize(["ADMIN"]),
-    validateRequest(userValidations.changeUserPasswordByAdminZodSchema),
-    userControllers.changeUserPasswordByAdmin
-);
+router.patch("/:id/password", auth, authorize(["ADMIN"]), validateRequest(userValidations.changeUserPasswordByAdminZodSchema), userControllers.changeUserPasswordByAdmin);
 
 // Update user profile details (Admin only)
-router.patch(
-    "/:id",
-    auth,
-    authorize(["ADMIN"]),
-    validateRequest(userValidations.updateUserByAdminZodSchema),
-    userControllers.updateUserByAdmin
-);
+router.patch("/:id", auth, authorize(["ADMIN"]), validateRequest(userValidations.updateUserByAdminZodSchema), userControllers.updateUserByAdmin);
 
 // Soft delete or permanently delete user account (Admin only)
 router.delete("/:id", auth, authorize(["ADMIN"]), userControllers.deleteUserByAdmin);

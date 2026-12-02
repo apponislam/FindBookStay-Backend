@@ -149,7 +149,9 @@ const terminateAllUserSessions = catchAsync(async (req: Request, res: Response) 
 });
 
 const exportUsersStream = catchAsync(async (req: Request, res: Response) => {
-    await userServices.exportUsersStream(res, req.query);
+    const adminId = (req.user as any)?._id?.toString();
+    const meta = { ip: req.ip, userAgent: req.get("user-agent") };
+    await userServices.exportUsersStream(res, req.query, adminId, meta);
 });
 
 export const userControllers = {

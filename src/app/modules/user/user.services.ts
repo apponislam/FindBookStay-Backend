@@ -646,11 +646,77 @@ const terminateAllUserSessions = async (
     };
 };
 
+const writeChunkWithBackpressure = (res: Response, chunk: string): Promise<void> => {
+    if (!chunk || res.writableEnded || res.destroyed) {
+        return Promise.resolve();
+    }
+
+    const canContinue = res.write(chunk);
+    if (canContinue) {
+        return Promise.resolve();
+    }
+
+    return new Promise<void>((resolve, reject) => {
+        const cleanup = () => {
+            res.off("drain", onDrain);
+            res.off("close", onClose);
+            res.off("error", onError);
+        };
+        const onDrain = () => {
+            cleanup();
+            resolve();
+        };
+        const onClose = () => {
+            cleanup();
+            resolve();
+        };
+        const onError = (err: Error) => {
+            cleanup();
+            reject(err);
+        };
+
+        res.once("drain", onDrain);
+        res.once("close", onClose);
+        res.once("error", onError);
+    });
+};
+
+const escapeCsvField = (value: unknown): string => {
+    if (value === null || value === undefined) return "";
+    const str = value instanceof Date ? value.toISOString() : String(value);
+    if (/[",\n\r]/.test(str)) {
+        return `"${str.replace(/"/g, '""')}"`;
+    }
+    return str;
+};
+
+const toCsvRow = (doc: Record<string, any>): string => {
+    return [
+        escapeCsvField(doc._id?.toString()),
+        escapeCsvField(doc.name),
+        escapeCsvField(doc.email),
+        escapeCsvField(doc.phone || ""),
+        escapeCsvField(doc.role),
+        escapeCsvField(Boolean(doc.isActive)),
+        escapeCsvField(Boolean(doc.isEmailVerified)),
+        escapeCsvField(Boolean(doc.isDeleted)),
+        escapeCsvField(doc.referralCode || ""),
+        escapeCsvField(doc.lastLogin ? new Date(doc.lastLogin).toISOString() : ""),
+        escapeCsvField(doc.createdAt ? new Date(doc.createdAt).toISOString() : ""),
+    ].join(",");
+};
+
 /**
- * High-performance, Memory-Safe Streaming Export using MongoDB Cursors
- * Streams data directly into the HTTP response stream with O(1) server memory
+ * High-performance, Backpressure-Safe Streaming Export for 1M+ Users
+ * Uses lean MongoDB cursors (batchSize: 1000), buffered writes with drain handling,
+ * disk-spill sorting, and automatic cursor cleanup on client disconnect.
  */
-const exportUsersStream = async (res: Response, filters: Record<string, any>) => {
+const exportUsersStream = async (
+    res: Response,
+    filters: Record<string, any>,
+    adminId?: string,
+    meta?: { ip?: string; userAgent?: string }
+) => {
     const query: any = {};
 
     if (filters.isDeleted === "true" || filters.isDeleted === true) {
@@ -669,6 +735,12 @@ const exportUsersStream = async (res: Response, filters: Record<string, any>) =>
     const isEmailVerified = toBoolean(filters.isEmailVerified);
     if (isEmailVerified !== undefined) query.isEmailVerified = isEmailVerified;
 
+    if (filters.startDate || filters.endDate) {
+        query.createdAt = {};
+        if (filters.startDate) query.createdAt.$gte = new Date(String(filters.startDate));
+        if (filters.endDate) query.createdAt.$lte = new Date(String(filters.endDate));
+    }
+
     const rawSearch = filters.searchTerm || filters.search || filters.q;
     if (rawSearch && typeof rawSearch === "string" && rawSearch.trim().length > 0) {
         const term = rawSearch.trim();
@@ -680,28 +752,121 @@ const exportUsersStream = async (res: Response, filters: Record<string, any>) =>
         ];
     }
 
-    res.setHeader("Content-Type", "application/json");
-    res.setHeader("Content-Disposition", `attachment; filename="users_export_${Date.now()}.json"`);
+    const rawFormat = String(filters.format || "json").toLowerCase().trim();
+    const format: "json" | "ndjson" | "csv" =
+        rawFormat === "csv" ? "csv" : rawFormat === "ndjson" ? "ndjson" : "json";
 
-    res.write("[\n");
-    let isFirst = true;
+    const maxRows = filters.limit ? Math.max(1, Number(filters.limit)) : 0;
+    const timestamp = Date.now();
 
-    const cursor = UserModel.find(query)
-        .select("-password")
+    // Prevent Node HTTP socket timeout on multi-minute 1M-row streams
+    res.req?.setTimeout?.(0);
+    res.setTimeout?.(0);
+
+    const contentType =
+        format === "csv"
+            ? "text/csv; charset=utf-8"
+            : format === "ndjson"
+            ? "application/x-ndjson; charset=utf-8"
+            : "application/json; charset=utf-8";
+
+    res.setHeader("Content-Type", contentType);
+    res.setHeader("Content-Disposition", `attachment; filename="users_export_${timestamp}.${format}"`);
+    res.setHeader("Cache-Control", "no-store");
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.flushHeaders();
+
+    let cursorQuery = UserModel.find(query)
+        .select("-password -fcmTokens -knownDevices -wrongReferralCode")
         .sort({ createdAt: -1 })
-        .cursor();
+        .allowDiskUse(true)
+        .lean();
 
-    for await (const doc of cursor) {
-        if (!isFirst) {
-            res.write(",\n");
-        } else {
-            isFirst = false;
-        }
-        res.write(JSON.stringify(doc));
+    if (maxRows > 0 && !isNaN(maxRows)) {
+        cursorQuery = cursorQuery.limit(maxRows);
     }
 
-    res.write("\n]");
-    res.end();
+    const cursor = cursorQuery.cursor({ batchSize: 1000 });
+
+    let isAborted = false;
+    const onClientClose = () => {
+        if (!res.writableFinished) {
+            isAborted = true;
+            cursor.close().catch(() => {});
+        }
+    };
+    res.on("close", onClientClose);
+
+    const FLUSH_BATCH_SIZE = 200;
+    let exportedCount = 0;
+    let buffer: string[] = [];
+
+    try {
+        if (format === "json") {
+            await writeChunkWithBackpressure(res, "[\n");
+        } else if (format === "csv") {
+            await writeChunkWithBackpressure(
+                res,
+                "id,name,email,phone,role,isActive,isEmailVerified,isDeleted,referralCode,lastLogin,createdAt\n"
+            );
+        }
+
+        for await (const doc of cursor) {
+            if (isAborted || res.destroyed) break;
+
+            if (format === "csv") {
+                buffer.push(toCsvRow(doc as Record<string, any>) + "\n");
+            } else if (format === "ndjson") {
+                buffer.push(JSON.stringify(doc) + "\n");
+            } else {
+                buffer.push((exportedCount === 0 ? "" : ",\n") + JSON.stringify(doc));
+            }
+
+            exportedCount++;
+
+            if (buffer.length >= FLUSH_BATCH_SIZE) {
+                await writeChunkWithBackpressure(res, buffer.join(""));
+                buffer = [];
+            }
+        }
+
+        if (!isAborted && !res.destroyed) {
+            if (buffer.length > 0) {
+                await writeChunkWithBackpressure(res, buffer.join(""));
+                buffer = [];
+            }
+            if (format === "json") {
+                await writeChunkWithBackpressure(res, "\n]");
+            }
+            res.end();
+        }
+    } catch (error) {
+        console.error("❌ [Export Users Stream Error]:", error);
+        if (!res.writableEnded && !res.destroyed) {
+            res.destroy(error instanceof Error ? error : undefined);
+        }
+    } finally {
+        res.off("close", onClientClose);
+        await cursor.close().catch(() => {});
+
+        if (adminId) {
+            activityLogServices.createActivityLog({
+                user: new Types.ObjectId(adminId),
+                role: "ADMIN",
+                action: "EXPORT_USERS" as any,
+                module: "USER" as any,
+                description: `${isAborted ? "Aborted" : "Completed"} streaming ${format.toUpperCase()} export of ${exportedCount} user(s)`,
+                status: isAborted ? "WARNING" : "SUCCESS",
+                ipAddress: meta?.ip,
+                userAgent: meta?.userAgent,
+                metadata: {
+                    format,
+                    exportedCount,
+                    aborted: isAborted,
+                },
+            });
+        }
+    }
 };
 
 export const userServices = {

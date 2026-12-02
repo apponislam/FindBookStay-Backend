@@ -6,6 +6,7 @@ import mongoose from "mongoose";
 import http from "http";
 import config from "./app/config";
 import { seedAdmin } from "./app/modules/auth/auth.seed";
+import { seedSiteSettings } from "./app/modules/siteSettings/siteSettings.seed";
 import { initJobs, stopJobs } from "./app/jobs";
 import { initSocket } from "./utils/socket";
 
@@ -20,6 +21,7 @@ async function main() {
         initSocket(server);
 
         seedAdmin();
+        seedSiteSettings();
         initJobs();
 
         server.listen(Number(config.port), config.ip, () => {

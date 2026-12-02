@@ -232,6 +232,7 @@ UserSchema.index({ referredBy: 1 });
 UserSchema.index({ isWrongReferral: 1 });
 
 // Activity tracking optimization
+UserSchema.index({ isDeleted: 1, createdAt: -1 });
 UserSchema.index({ lastLogin: -1 });
 UserSchema.index({ "knownDevices.deviceId": 1 }, { sparse: true });
 

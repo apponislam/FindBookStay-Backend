@@ -174,4 +174,3 @@ export interface IStay {
     createdAt?: Date;
     updatedAt?: Date;
 }
-

@@ -184,16 +184,7 @@ const getAllStays = async (filters: Record<string, any>, reqUser?: { _id?: strin
     const sortOrder = filters.sortOrder === "asc" ? 1 : -1;
     const sort: Record<string, any> = { [sortField]: sortOrder };
 
-    const [stays, total] = await Promise.all([
-        StayModel.find(query)
-            .sort(sort)
-            .skip(skip)
-            .limit(limit)
-            .populate("createdBy", "name email phone profileImage")
-            .populate("owner", "name email phone profileImage")
-            .lean(),
-        StayModel.countDocuments(query),
-    ]);
+    const [stays, total] = await Promise.all([StayModel.find(query).sort(sort).skip(skip).limit(limit).populate("createdBy", "name email phone profileImage").populate("owner", "name email phone profileImage").lean(), StayModel.countDocuments(query)]);
 
     const result = {
         meta: {
@@ -234,11 +225,7 @@ const getStayStats = async () => {
     const cached = await stayRedis.getCachedStayStats();
     if (cached) return cached;
 
-    const [total, active, pendingApproval] = await Promise.all([
-        StayModel.countDocuments({ isDeleted: false }),
-        StayModel.countDocuments({ status: ListingStatus.ACTIVE, isDeleted: false }),
-        StayModel.countDocuments({ status: ListingStatus.PENDING_APPROVAL, isDeleted: false }),
-    ]);
+    const [total, active, pendingApproval] = await Promise.all([StayModel.countDocuments({ isDeleted: false }), StayModel.countDocuments({ status: ListingStatus.ACTIVE, isDeleted: false }), StayModel.countDocuments({ status: ListingStatus.PENDING_APPROVAL, isDeleted: false })]);
 
     const stats = {
         total,
@@ -262,10 +249,7 @@ const getMyStays = async (userId: string, filters: Record<string, any>) => {
 
     if (filters.status) query.status = filters.status;
 
-    const [stays, total] = await Promise.all([
-        StayModel.find(query).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
-        StayModel.countDocuments(query),
-    ]);
+    const [stays, total] = await Promise.all([StayModel.find(query).sort({ createdAt: -1 }).skip(skip).limit(limit).lean(), StayModel.countDocuments(query)]);
 
     return {
         meta: {
@@ -288,10 +272,7 @@ const getStayByIdOrSlug = async (idOrSlug: string, reqUser?: { _id?: string; rol
         filter.$or = [{ slug: idOrSlug.toLowerCase() }, { propertyNumber: idOrSlug }];
     }
 
-    const stay = await StayModel.findOne(filter)
-        .populate("createdBy", "name email phone profileImage isVerified")
-        .populate("owner", "name email phone profileImage isVerified")
-        .lean();
+    const stay = await StayModel.findOne(filter).populate("createdBy", "name email phone profileImage isVerified").populate("owner", "name email phone profileImage isVerified").lean();
 
     if (!stay) {
         throw new ApiError(httpStatus.NOT_FOUND, "Stay listing not found.");
@@ -425,12 +406,7 @@ const deleteStay = async (id: string, userId: string, userRole: string, meta?: {
     return { message: "Stay listing deleted successfully." };
 };
 
-const approveOrRejectStay = async (
-    id: string,
-    adminId: string,
-    payload: { action: "APPROVE" | "REJECT"; rejectionReason?: string },
-    meta?: { ip?: string; userAgent?: string }
-) => {
+const approveOrRejectStay = async (id: string, adminId: string, payload: { action: "APPROVE" | "REJECT"; rejectionReason?: string }, meta?: { ip?: string; userAgent?: string }) => {
     const stay = await StayModel.findOne({ _id: id, isDeleted: false });
     if (!stay) {
         throw new ApiError(httpStatus.NOT_FOUND, "Stay listing not found.");
@@ -451,16 +427,16 @@ const approveOrRejectStay = async (
     await stay.save();
     stayRedis.invalidateStay(stay._id.toString(), stay.slug, stay.propertyNumber);
 
-    notificationServices.createNotification({
-        recipient: stay.createdBy,
-        sender: new Types.ObjectId(adminId),
-        title: isApprove ? "Stay Listing Approved!" : "Stay Listing Rejected",
-        message: isApprove
-            ? `Your stay listing "${stay.title}" has been reviewed and approved.`
-            : `Your stay listing "${stay.title}" was rejected: ${stay.rejectionReason}`,
-        type: isApprove ? "LISTING_APPROVED" as any : "LISTING_REJECTED" as any,
-        data: { stayId: stay._id.toString() },
-    }).catch((err) => console.error("⚠️ [Notification Error]:", err));
+    notificationServices
+        .createNotification({
+            recipient: stay.createdBy,
+            sender: new Types.ObjectId(adminId),
+            title: isApprove ? "Stay Listing Approved!" : "Stay Listing Rejected",
+            message: isApprove ? `Your stay listing "${stay.title}" has been reviewed and approved.` : `Your stay listing "${stay.title}" was rejected: ${stay.rejectionReason}`,
+            type: isApprove ? ("LISTING_APPROVED" as any) : ("LISTING_REJECTED" as any),
+            data: { stayId: stay._id.toString() },
+        })
+        .catch((err) => console.error("⚠️ [Notification Error]:", err));
 
     activityLogServices.createActivityLog({
         user: new Types.ObjectId(adminId),

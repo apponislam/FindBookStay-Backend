@@ -18,6 +18,7 @@ import { activityLogServices } from "../activityLog/activityLog.services";
 import { IUserStats } from "./user.interface";
 import { userRedis } from "./user.redis";
 import { authRedis } from "../auth/auth.redis";
+import { emitToUser } from "../../../utils/socket";
 
 const toBoolean = (val: any): boolean | undefined => {
     if (val === undefined || val === null || val === "") return undefined;
@@ -211,9 +212,15 @@ const updateUserStatus = async (
     // Invalidate user cache and global stats
     await userRedis.invalidateUser(userId);
 
-    // If disabled: instantly revoke all refresh tokens and cascade deactivation + cache purge to listings
+    // If disabled: instantly revoke all active sessions & refresh tokens and cascade deactivation + cache purge to listings
     if (payload.isActive === false) {
         await authRedis.revokeAllUserRefreshTokens(userId);
+        emitToUser(userId, "session_revoked", {
+            userId,
+            allDevices: true,
+            reason: "ACCOUNT_DISABLED",
+            message: "Your account has been disabled.",
+        });
 
         const [homes, stays, turfs, properties] = await Promise.all([
             HomeModel.find({ createdBy: user._id, isDeleted: false }).select("_id slug propertyNumber").lean(),
@@ -294,6 +301,12 @@ const changeUserPasswordByAdmin = async (
     // Revoke all existing sessions and refresh tokens across all devices
     await authRedis.revokeAllUserRefreshTokens(userId);
     await userRedis.invalidateUser(userId);
+    emitToUser(userId, "session_revoked", {
+        userId,
+        allDevices: true,
+        reason: "PASSWORD_CHANGED_BY_ADMIN",
+        message: "Your password was updated by an administrator. Please sign in again.",
+    });
 
     // Audit log
     activityLogServices.createActivityLog({
@@ -403,8 +416,14 @@ const deleteUserByAdmin = async (
         throw new ApiError(httpStatus.NOT_FOUND, "User account not found.");
     }
 
-    // Revoke all refresh tokens
+    // Revoke all refresh tokens & active sessions
     await authRedis.revokeAllUserRefreshTokens(userId);
+    emitToUser(userId, "session_revoked", {
+        userId,
+        allDevices: true,
+        reason: "ACCOUNT_DELETED",
+        message: "Your account has been removed.",
+    });
 
     // Invalidate user cache
     await userRedis.invalidateUser(userId);
@@ -552,13 +571,14 @@ const getUserSessions = async (userId: string) => {
 };
 
 /**
- * Active Device Session Management: Terminate a specific device session
+ * Active Device Session Management: Terminate a specific device session and revoke its tokens
  */
 const terminateUserSession = async (
     userId: string,
     targetDeviceId: string,
-    adminId?: string,
-    meta?: { ip?: string; userAgent?: string }
+    actorId?: string,
+    meta?: { ip?: string; userAgent?: string },
+    actorRole: string = "ADMIN"
 ) => {
     if (!Types.ObjectId.isValid(userId)) {
         throw new ApiError(httpStatus.BAD_REQUEST, "Invalid user ID format.");
@@ -579,13 +599,25 @@ const terminateUserSession = async (
     }
 
     await user.save();
+
+    // Immediately revoke all active access & refresh tokens bound to this device in Redis
+    await authRedis.revokeDeviceSessions(userId, targetDeviceId);
     await userRedis.invalidateUser(userId);
 
+    // Notify connected sockets for real-time forced sign-out on that device
+    emitToUser(userId, "session_revoked", {
+        userId,
+        deviceId: targetDeviceId,
+        allDevices: false,
+        reason: "SESSION_TERMINATED",
+        message: "This device session has been terminated. Please sign in again.",
+    });
+
     // Audit log
-    if (adminId) {
+    if (actorId) {
         activityLogServices.createActivityLog({
-            user: new Types.ObjectId(adminId),
-            role: "ADMIN",
+            user: new Types.ObjectId(actorId),
+            role: actorRole,
             action: "TERMINATE_SESSION" as any,
             module: "USER" as any,
             description: `Terminated device session "${targetDeviceId}" for user: ${user.email}`,
@@ -598,6 +630,7 @@ const terminateUserSession = async (
 
     return {
         message: "Device session terminated successfully.",
+        deviceId: targetDeviceId,
         remainingSessions: user.knownDevices.length,
     };
 };
@@ -607,8 +640,9 @@ const terminateUserSession = async (
  */
 const terminateAllUserSessions = async (
     userId: string,
-    adminId?: string,
-    meta?: { ip?: string; userAgent?: string }
+    actorId?: string,
+    meta?: { ip?: string; userAgent?: string },
+    actorRole: string = "ADMIN"
 ) => {
     if (!Types.ObjectId.isValid(userId)) {
         throw new ApiError(httpStatus.BAD_REQUEST, "Invalid user ID format.");
@@ -622,15 +656,23 @@ const terminateAllUserSessions = async (
     user.knownDevices = [];
     await user.save();
 
-    // Revoke all active Redis refresh tokens for this user
+    // Revoke all active access & refresh tokens across all devices in Redis
     await authRedis.revokeAllUserRefreshTokens(userId);
     await userRedis.invalidateUser(userId);
 
+    // Notify all connected sockets for real-time forced sign-out
+    emitToUser(userId, "session_revoked", {
+        userId,
+        allDevices: true,
+        reason: "ALL_SESSIONS_TERMINATED",
+        message: "All active sessions have been terminated. Please sign in again.",
+    });
+
     // Audit log
-    if (adminId) {
+    if (actorId) {
         activityLogServices.createActivityLog({
-            user: new Types.ObjectId(adminId),
-            role: "ADMIN",
+            user: new Types.ObjectId(actorId),
+            role: actorRole,
             action: "TERMINATE_ALL_SESSIONS" as any,
             module: "USER" as any,
             description: `Terminated all active device sessions for user: ${user.email}`,
@@ -642,7 +684,7 @@ const terminateAllUserSessions = async (
     }
 
     return {
-        message: "All active device sessions and refresh tokens have been revoked successfully.",
+        message: "All active device sessions and tokens have been revoked successfully.",
     };
 };
 

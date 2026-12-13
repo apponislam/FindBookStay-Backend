@@ -26,6 +26,8 @@ const KEYS = {
     loginFailed: (email: string) => `auth:login:failed:${email.toLowerCase()}`,
     loginLockout: (email: string) => `auth:login:locked:${email.toLowerCase()}`,
     refreshToken: (userId: string, tokenId: string) => `auth:refresh:${userId}:${tokenId}`,
+    sessionToken: (userId: string, tokenId: string) => `auth:session:${userId}:${tokenId}`,
+    deviceTokens: (userId: string, deviceId: string) => `auth:device_tokens:${userId}:${deviceId}`,
 
     pwdResetOtp: (email: string) => `auth:pwd_reset:otp:${email.toLowerCase()}`,
     pwdResetCooldown: (email: string) => `auth:pwd_reset:cooldown:${email.toLowerCase()}`,
@@ -499,14 +501,35 @@ const clearLoginFailures = async (email: string): Promise<void> => {
 };
 
 /**
- * Store Refresh Token in Redis whitelist
+ * Store Refresh Token and Active Session in Redis whitelist (mapped to deviceId)
  */
 const storeRefreshToken = async (
     userId: string,
     tokenId: string,
+    deviceId?: string,
     ttlSeconds: number = REDIS_TTL.REFRESH_TOKEN
 ): Promise<void> => {
-    await redis.set(KEYS.refreshToken(userId, tokenId), "1", "EX", ttlSeconds);
+    const resolvedDevice = deviceId || "default";
+    const pipeline = redis.pipeline();
+    pipeline.set(KEYS.refreshToken(userId, tokenId), resolvedDevice, "EX", ttlSeconds);
+    pipeline.set(KEYS.sessionToken(userId, tokenId), resolvedDevice, "EX", ttlSeconds);
+    pipeline.sadd(KEYS.deviceTokens(userId, resolvedDevice), tokenId);
+    pipeline.expire(KEYS.deviceTokens(userId, resolvedDevice), ttlSeconds);
+    await pipeline.exec();
+};
+
+/**
+ * Check whether an access/session tokenId is still active in Redis
+ */
+const isSessionActive = async (userId: string, tokenId: string): Promise<boolean> => {
+    if (!userId || !tokenId) return false;
+    try {
+        const exists = await redis.exists(KEYS.sessionToken(userId, tokenId));
+        return exists === 1;
+    } catch (err) {
+        console.error("[Redis] Error checking active session:", err);
+        return false;
+    }
 };
 
 /**
@@ -516,45 +539,98 @@ const verifyAndRotateRefreshToken = async (
     userId: string,
     oldTokenId: string,
     newTokenId: string,
+    deviceId?: string,
     ttlSeconds: number = REDIS_TTL.REFRESH_TOKEN
 ): Promise<boolean> => {
-    const oldKey = KEYS.refreshToken(userId, oldTokenId);
-    const exists = await redis.get(oldKey);
+    const oldRefreshKey = KEYS.refreshToken(userId, oldTokenId);
+    const oldSessionKey = KEYS.sessionToken(userId, oldTokenId);
+    const [storedRefreshDevice, storedSessionDevice] = await Promise.all([
+        redis.get(oldRefreshKey),
+        redis.get(oldSessionKey),
+    ]);
 
-    if (!exists) {
-        console.warn(`🚨 [RTR Replay Attack]: Token ${oldTokenId} reused for user ${userId}. Revoking user tokens!`);
+    if (!storedRefreshDevice || !storedSessionDevice) {
+        console.warn(`🚨 [RTR Replay Attack]: Token ${oldTokenId} reused or revoked for user ${userId}. Revoking user tokens!`);
         await revokeAllUserRefreshTokens(userId);
         return false;
     }
 
+    const resolvedDevice = deviceId || storedRefreshDevice || "default";
+    const deviceSetKey = KEYS.deviceTokens(userId, resolvedDevice);
+
     const pipeline = redis.pipeline();
-    pipeline.del(oldKey);
-    pipeline.set(KEYS.refreshToken(userId, newTokenId), "1", "EX", ttlSeconds);
+    pipeline.del(oldRefreshKey);
+    pipeline.del(oldSessionKey);
+    pipeline.srem(deviceSetKey, oldTokenId);
+    pipeline.set(KEYS.refreshToken(userId, newTokenId), resolvedDevice, "EX", ttlSeconds);
+    pipeline.set(KEYS.sessionToken(userId, newTokenId), resolvedDevice, "EX", ttlSeconds);
+    pipeline.sadd(deviceSetKey, newTokenId);
+    pipeline.expire(deviceSetKey, ttlSeconds);
     await pipeline.exec();
     return true;
 };
 
 /**
- * Revoke single refresh token on sign-out
+ * Revoke single token session on sign-out
  */
 const revokeRefreshToken = async (userId: string, tokenId: string): Promise<void> => {
-    await redis.del(KEYS.refreshToken(userId, tokenId));
+    const sessionKey = KEYS.sessionToken(userId, tokenId);
+    const refreshKey = KEYS.refreshToken(userId, tokenId);
+    const deviceId = (await redis.get(sessionKey)) || (await redis.get(refreshKey));
+
+    const pipeline = redis.pipeline();
+    pipeline.del(refreshKey);
+    pipeline.del(sessionKey);
+    if (deviceId) {
+        pipeline.srem(KEYS.deviceTokens(userId, deviceId), tokenId);
+    }
+    await pipeline.exec();
 };
 
 /**
- * Invalidate all refresh tokens for a user (on replay attack detection or password change)
+ * Revoke all active access & refresh tokens associated with a specific deviceId
+ */
+const revokeDeviceSessions = async (userId: string, deviceId: string): Promise<number> => {
+    try {
+        const deviceSetKey = KEYS.deviceTokens(userId, deviceId);
+        const tokenIds = await redis.smembers(deviceSetKey);
+
+        const pipeline = redis.pipeline();
+        for (const tid of tokenIds) {
+            pipeline.del(KEYS.refreshToken(userId, tid));
+            pipeline.del(KEYS.sessionToken(userId, tid));
+        }
+        pipeline.del(deviceSetKey);
+        await pipeline.exec();
+
+        return tokenIds.length;
+    } catch (err) {
+        console.error(`[Redis] Error revoking device sessions for user ${userId}, device ${deviceId}:`, err);
+        return 0;
+    }
+};
+
+/**
+ * Invalidate all refresh tokens and active sessions for a user across all devices
  */
 const revokeAllUserRefreshTokens = async (userId: string): Promise<void> => {
+    const patterns = [
+        `auth:refresh:${userId}:*`,
+        `auth:session:${userId}:*`,
+        `auth:device_tokens:${userId}:*`,
+    ];
+
     try {
-        let cursor = "0";
-        const pattern = `auth:refresh:${userId}:*`;
-        do {
-            const [nextCursor, keys] = await redis.scan(cursor, "MATCH", pattern, "COUNT", 50);
-            cursor = nextCursor;
-            if (keys && keys.length > 0) {
-                await redis.del(...keys);
-            }
-        } while (cursor !== "0");
+        for (const pattern of patterns) {
+            let cursor = "0";
+            do {
+                const [nextCursor, keys] = await redis.scan(cursor, "MATCH", pattern, "COUNT", 50);
+                cursor = nextCursor;
+                if (keys && keys.length > 0) {
+                    await redis.del(...keys);
+                }
+            } while (cursor !== "0");
+        }
     } catch (err) {
         console.error(`[Redis] Error revoking user refresh tokens:`, err);
     }
@@ -570,8 +646,10 @@ export const authRedis = {
     recordFailedLogin,
     clearLoginFailures,
     storeRefreshToken,
+    isSessionActive,
     verifyAndRotateRefreshToken,
     revokeRefreshToken,
+    revokeDeviceSessions,
     revokeAllUserRefreshTokens,
 
     // Password Reset

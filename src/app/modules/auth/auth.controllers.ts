@@ -5,6 +5,7 @@ import sendResponse from "../../../utils/sendResponse";
 import config from "../../config";
 import { Request, Response } from "express";
 import { authServices } from "./auth.services";
+import { userServices } from "../user/user.services";
 import { activityLogServices } from "../activityLog/activityLog.services";
 import { normalizeImagePath } from "./auth.utils";
 
@@ -64,7 +65,15 @@ const register = catchAsync(async (req: Request, res: Response) => {
     }
 
 
-    const result = await authServices.registerUser(userData);
+    const clientIp = (req.headers["x-forwarded-for"] as string)?.split(",")[0]?.trim() || req.ip || "Unknown";
+    const userAgent = req.headers["user-agent"] || "Unknown";
+    const deviceId = (req.headers["x-device-id"] as string) || data.deviceId;
+
+    const result = await authServices.registerUser(userData, {
+        ip: clientIp,
+        userAgent,
+        deviceId,
+    });
 
     res.cookie("refreshToken", result.refreshToken, {
         httpOnly: true,
@@ -91,6 +100,7 @@ const register = catchAsync(async (req: Request, res: Response) => {
         data: {
             user: result.user,
             accessToken: result.accessToken,
+            deviceId: result.deviceId,
         },
     });
 });
@@ -142,6 +152,7 @@ const login = catchAsync(async (req: Request, res: Response) => {
         data: {
             user: result.user,
             accessToken: result.accessToken,
+            deviceId: result.deviceId,
         },
     });
 });
@@ -190,10 +201,11 @@ const getMe = catchAsync(async (req: Request, res: Response) => {
 
 const logout = catchAsync(async (req: Request, res: Response) => {
     const rawRefreshToken = req.cookies.refreshToken || req.body?.refreshToken;
+    const rawAccessToken = (req as any).authSession?.accessToken;
     res.clearCookie("refreshToken");
 
     if (req.user) {
-        await authServices.logoutUser(req.user._id, rawRefreshToken, req.body?.fcmToken);
+        await authServices.logoutUser(req.user._id.toString(), rawRefreshToken, req.body?.fcmToken, rawAccessToken);
 
         activityLogServices.createActivityLog({
             user: req.user._id,
@@ -234,6 +246,7 @@ const refreshAccessToken = catchAsync(async (req: Request, res: Response) => {
         data: {
             user: result.user,
             accessToken: result.accessToken,
+            deviceId: result.deviceId,
         },
     });
 });
@@ -488,6 +501,54 @@ const checkFieldValidity = catchAsync(async (req: Request, res: Response) => {
     });
 });
 
+const getMySessions = catchAsync(async (req: Request, res: Response) => {
+    const userId = req.user._id.toString();
+    const currentDeviceId = (req as any).authSession?.deviceId;
+    const sessions = await userServices.getUserSessions(userId);
+
+    const enriched = sessions.map((session: any) => ({
+        ...session,
+        isCurrentDevice: Boolean(currentDeviceId && session.deviceId === currentDeviceId),
+    }));
+
+    sendResponse(res, {
+        statusCode: httpStatus.OK,
+        success: true,
+        message: "Active device sessions retrieved successfully.",
+        data: enriched,
+    });
+});
+
+const terminateMySession = catchAsync(async (req: Request, res: Response) => {
+    const userId = req.user._id.toString();
+    const deviceId = req.params.deviceId as string;
+    const meta = { ip: req.ip, userAgent: req.get("user-agent") };
+
+    const result = await userServices.terminateUserSession(userId, deviceId, userId, meta, req.user.role);
+
+    sendResponse(res, {
+        statusCode: httpStatus.OK,
+        success: true,
+        message: result.message,
+        data: result,
+    });
+});
+
+const terminateAllMySessions = catchAsync(async (req: Request, res: Response) => {
+    const userId = req.user._id.toString();
+    const meta = { ip: req.ip, userAgent: req.get("user-agent") };
+    res.clearCookie("refreshToken");
+
+    const result = await userServices.terminateAllUserSessions(userId, userId, meta, req.user.role);
+
+    sendResponse(res, {
+        statusCode: httpStatus.OK,
+        success: true,
+        message: result.message,
+        data: result,
+    });
+});
+
 export const authControllers = {
     register,
     login,
@@ -512,4 +573,7 @@ export const authControllers = {
     removeFcmToken,
     updateLiveLocation,
     getLiveLocation,
+    getMySessions,
+    terminateMySession,
+    terminateAllMySessions,
 };

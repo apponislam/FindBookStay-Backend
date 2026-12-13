@@ -2,6 +2,7 @@ import { Server as HTTPServer } from "http";
 import { Server as SocketIOServer, Socket } from "socket.io";
 import jwt from "jsonwebtoken";
 import config from "../app/config";
+import { authRedis } from "../app/modules/auth/auth.redis";
 import { registerChatSocket, emitToConversation, isUserOnline, getOnlineUserIds } from "../app/modules/message/message.socket";
 
 let io: SocketIOServer | null = null;
@@ -13,6 +14,7 @@ export const initSocket = (server: HTTPServer): SocketIOServer => {
     const allowedOrigins = [
         "http://localhost:3000",
         "http://localhost:3001",
+        "http://localhost:3075",
         "http://localhost:5075",
         "http://localhost:5173",
     ];
@@ -31,8 +33,8 @@ export const initSocket = (server: HTTPServer): SocketIOServer => {
         pingInterval: 25000,
     });
 
-    // Global Socket.IO JWT Authentication Middleware
-    io.use((socket: Socket, next) => {
+    // Global Socket.IO JWT & Session Authentication Middleware
+    io.use(async (socket: Socket, next) => {
         try {
             let token =
                 socket.handshake.auth?.token ||
@@ -49,9 +51,18 @@ export const initSocket = (server: HTTPServer): SocketIOServer => {
                     name?: string;
                     email?: string;
                     role?: string;
+                    tokenId?: string;
+                    deviceId?: string;
                 };
-                (socket as any).userId = decoded._id;
-                (socket as any).user = decoded;
+
+                if (decoded._id && decoded.tokenId) {
+                    const isActive = await authRedis.isSessionActive(decoded._id.toString(), decoded.tokenId);
+                    if (isActive) {
+                        (socket as any).userId = decoded._id;
+                        (socket as any).deviceId = decoded.deviceId;
+                        (socket as any).user = decoded;
+                    }
+                }
             }
             next();
         } catch {

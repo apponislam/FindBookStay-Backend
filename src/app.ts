@@ -15,7 +15,7 @@ const app: Application = express();
 const corsOptions = {
     origin: ["http://localhost:3000", "http://localhost:3001", "http://localhost:3075"],
     methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
+    allowedHeaders: ["Content-Type", "Authorization", "x-device-id", "x-turnstile-token", "cf-turnstile-response"],
     credentials: true,
 };
 

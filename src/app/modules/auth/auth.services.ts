@@ -9,9 +9,21 @@ import { resolveUserAddresses, verifyTurnstileToken, resolveDeviceIdentifier, no
 import bcrypt from "bcrypt";
 import crypto from "crypto";
 import { sendOtpEmail, sendVerificationEmail, sendWelcomeEmail, sendEmailUpdateVerification, sendSuspiciousLoginAlertEmail } from "../../../utils/emailTemplates";
+import { emitToUser } from "../../../utils/socket";
 import { authRedis } from "./auth.redis";
 
-const registerUser = async (data: any) => {
+const registerUser = async (
+    data: any,
+    context?: {
+        ip?: string;
+        userAgent?: string;
+        deviceId?: string;
+    }
+) => {
+    const clientIp = context?.ip || "Unknown";
+    const userAgent = context?.userAgent || "Unknown";
+    const deviceId = resolveDeviceIdentifier(data.deviceId || context?.deviceId, userAgent, clientIp);
+
     // Check existing user
     const existing = await UserModel.findOne({ email: data.email.toLowerCase() });
     if (existing) throw new ApiError(httpStatus.BAD_REQUEST, "An account with this email address is already registered. Please sign in or reset your password.");
@@ -26,6 +38,15 @@ const registerUser = async (data: any) => {
         password: hashedPassword,
         isActive: true,
         isEmailVerified: false,
+        knownDevices: [
+            {
+                deviceId,
+                userAgent,
+                ipAddress: clientIp,
+                lastUsedAt: new Date(),
+                isTrusted: true,
+            },
+        ],
         ...(data.profileImage && { profileImage: normalizeImagePath(data.profileImage) }),
     };
 
@@ -102,7 +123,7 @@ const registerUser = async (data: any) => {
         console.error("⚠️ [Register User] Error storing verification in Redis or sending verification email:", redisOrMailError);
     }
 
-    // Generate tokens with unique session tracking
+    // Generate tokens with unique session + device tracking
     const tokenId = crypto.randomUUID();
     const jwtPayload = {
         _id: createdUser._id,
@@ -110,18 +131,19 @@ const registerUser = async (data: any) => {
         email: createdUser.email,
         role: createdUser.role,
         tokenId,
+        deviceId,
     };
 
     const accessToken = jwtHelper.generateToken(jwtPayload, config.jwt_access_secret as string, config.jwt_access_expire as string);
     const refreshToken = jwtHelper.generateToken(jwtPayload, config.jwt_refresh_secret as string, config.jwt_refresh_expire as string);
 
-    // Whitelist active refresh token in Redis
-    await authRedis.storeRefreshToken(createdUser._id.toString(), tokenId);
+    // Whitelist active session & refresh token in Redis mapped to deviceId
+    await authRedis.storeRefreshToken(createdUser._id.toString(), tokenId, deviceId);
 
     const userObject = createdUser.toObject();
     const { password: pwd, ...userWithoutSensitive } = userObject;
 
-    return { user: userWithoutSensitive, accessToken, refreshToken };
+    return { user: userWithoutSensitive, accessToken, refreshToken, deviceId };
 };
 
 const loginUser = async (
@@ -228,13 +250,14 @@ const loginUser = async (
         email: user.email,
         role: user.role,
         tokenId,
+        deviceId,
     };
 
     const accessToken = jwtHelper.generateToken(jwtPayload, config.jwt_access_secret as string, config.jwt_access_expire as string);
     const refreshToken = jwtHelper.generateToken(jwtPayload, config.jwt_refresh_secret as string, config.jwt_refresh_expire as string);
 
-    // Whitelist active refresh token in Redis
-    await authRedis.storeRefreshToken(user._id.toString(), tokenId);
+    // Whitelist active session & refresh token in Redis mapped to deviceId
+    await authRedis.storeRefreshToken(user._id.toString(), tokenId, deviceId);
 
     const { password, ...userWithoutPassword } = user.toObject();
 
@@ -242,6 +265,7 @@ const loginUser = async (
         user: userWithoutPassword,
         accessToken,
         refreshToken,
+        deviceId,
     };
 };
 
@@ -308,6 +332,7 @@ const refreshAccessToken = async (refreshToken: string) => {
         const decoded = jwtHelper.verifyToken(refreshToken, config.jwt_refresh_secret as string) as {
             _id: string;
             tokenId?: string;
+            deviceId?: string;
         };
 
         const user = await UserModel.findOne({ _id: decoded._id, isDeleted: false }).select("-password");
@@ -321,12 +346,17 @@ const refreshAccessToken = async (refreshToken: string) => {
 
         // Enforce Refresh Token Rotation (RTR) & Replay Attack Defense
         if (decoded.tokenId) {
-            const isRotated = await authRedis.verifyAndRotateRefreshToken(user._id.toString(), decoded.tokenId, newTokenId);
+            const isRotated = await authRedis.verifyAndRotateRefreshToken(
+                user._id.toString(),
+                decoded.tokenId,
+                newTokenId,
+                decoded.deviceId
+            );
             if (!isRotated) {
                 throw new ApiError(httpStatus.UNAUTHORIZED, "Refresh token has already been consumed or revoked. For your protection, please sign in again.");
             }
         } else {
-            await authRedis.storeRefreshToken(user._id.toString(), newTokenId);
+            await authRedis.storeRefreshToken(user._id.toString(), newTokenId, decoded.deviceId);
         }
 
         const jwtPayload = {
@@ -335,12 +365,13 @@ const refreshAccessToken = async (refreshToken: string) => {
             email: user.email,
             role: user.role,
             tokenId: newTokenId,
+            ...(decoded.deviceId && { deviceId: decoded.deviceId }),
         };
 
         const accessToken = jwtHelper.generateToken(jwtPayload, config.jwt_access_secret as string, config.jwt_access_expire as string);
         const newRefreshToken = jwtHelper.generateToken(jwtPayload, config.jwt_refresh_secret as string, config.jwt_refresh_expire as string);
 
-        return { user, accessToken, refreshToken: newRefreshToken };
+        return { user, accessToken, refreshToken: newRefreshToken, deviceId: decoded.deviceId };
     } catch (error: any) {
         if (error instanceof ApiError) throw error;
         throw new ApiError(httpStatus.UNAUTHORIZED, "Your session has expired. Please sign in again to continue.");
@@ -419,6 +450,14 @@ const resetPassword = async (token: string, newPassword: string) => {
     const hashedPassword = await bcrypt.hash(newPassword, Number(config.bcrypt_salt_rounds));
     user.password = hashedPassword;
     await user.save();
+
+    await authRedis.revokeAllUserRefreshTokens(user._id.toString());
+    emitToUser(user._id.toString(), "session_revoked", {
+        userId: user._id.toString(),
+        allDevices: true,
+        reason: "PASSWORD_RESET",
+        message: "Your password was reset. Please sign in again.",
+    });
 
     return { message: "Your password has been reset successfully. You can now log in with your new password." };
 };
@@ -554,6 +593,14 @@ const changePassword = async (userId: string, currentPassword: string, newPasswo
     const hashedPassword = await bcrypt.hash(newPassword, Number(config.bcrypt_salt_rounds));
     user.password = hashedPassword;
     await user.save();
+
+    await authRedis.revokeAllUserRefreshTokens(userId.toString());
+    emitToUser(userId.toString(), "session_revoked", {
+        userId: userId.toString(),
+        allDevices: true,
+        reason: "PASSWORD_CHANGED",
+        message: "Your password was changed. Please sign in again.",
+    });
 
     return { message: "Your password has been changed successfully." };
 };
@@ -848,18 +895,33 @@ const checkFieldValidity = async (payload: { email?: string; phone?: string; pho
     return response;
 };
 
-const logoutUser = async (userId: string, refreshToken?: string, fcmToken?: string) => {
+const logoutUser = async (userId: string, refreshToken?: string, fcmToken?: string, accessToken?: string) => {
+    const tokenIds = new Set<string>();
+
     if (refreshToken) {
         try {
             const decoded = jwtHelper.verifyToken(refreshToken, config.jwt_refresh_secret as string) as {
                 tokenId?: string;
             };
-            if (decoded?.tokenId) {
-                await authRedis.revokeRefreshToken(userId, decoded.tokenId);
-            }
+            if (decoded?.tokenId) tokenIds.add(decoded.tokenId);
         } catch {
             // Token already expired or malformed
         }
+    }
+
+    if (accessToken) {
+        try {
+            const decoded = jwtHelper.verifyToken(accessToken, config.jwt_access_secret as string) as {
+                tokenId?: string;
+            };
+            if (decoded?.tokenId) tokenIds.add(decoded.tokenId);
+        } catch {
+            // Token already expired or malformed
+        }
+    }
+
+    for (const tokenId of tokenIds) {
+        await authRedis.revokeRefreshToken(userId, tokenId);
     }
 
     if (fcmToken) {

@@ -26,6 +26,9 @@ router.get("/check-availability", authControllers.checkFieldValidity);
 // Protected routes (require auth)
 router.get("/me", auth, authControllers.getMe);
 router.post("/logout", auth, authControllers.logout);
+router.get("/sessions", auth, authControllers.getMySessions);
+router.delete("/sessions/:deviceId", auth, authControllers.terminateMySession);
+router.post("/sessions/terminate-all", auth, authControllers.terminateAllMySessions);
 router.patch("/profile", auth, uploadProfileImage, authControllers.updateProfile);
 router.get("/live-location", auth, authControllers.getLiveLocation);
 router.patch("/live-location", auth, authControllers.updateLiveLocation);

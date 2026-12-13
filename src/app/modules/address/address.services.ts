@@ -219,20 +219,22 @@ const deleteAddress = async (id: string) => {
         throw new ApiError(httpStatus.BAD_REQUEST, "The requested address ID is invalid.");
     }
 
+    const target = await AddressModel.findById(id).lean();
+    if (!target) {
+        throw new ApiError(httpStatus.NOT_FOUND, "No address found matching this ID to delete.");
+    }
+
     const childCount = await AddressModel.countDocuments({ upperLevelAddress: new Types.ObjectId(id) });
     if (childCount > 0) {
+        const childLabel = childCount === 1 ? "sub-location is" : "sub-locations are";
+        const pronoun = childCount === 1 ? "it" : "them";
         throw new ApiError(
             httpStatus.CONFLICT,
-            `Cannot delete this address because ${childCount} child location(s) are currently attached to it. Please reassign or remove them first.`
+            `Cannot delete "${target.address}" because ${childCount} ${childLabel} still linked under it. Please remove or reassign ${pronoun} first.`
         );
     }
 
     const deleted = await AddressModel.findByIdAndDelete(id);
-
-    if (!deleted) {
-        throw new ApiError(httpStatus.NOT_FOUND, "No address found matching this ID to delete.");
-    }
-
     return deleted;
 };
 

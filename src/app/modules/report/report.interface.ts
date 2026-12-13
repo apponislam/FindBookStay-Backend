@@ -57,4 +57,3 @@ export interface IReport {
     createdAt?: Date;
     updatedAt?: Date;
 }
-

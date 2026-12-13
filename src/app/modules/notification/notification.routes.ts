@@ -17,29 +17,13 @@ router.patch("/read-all", auth, notificationControllers.markAllAsRead);
 router.delete("/clear-all", auth, notificationControllers.clearAllNotifications);
 
 // Register or rotate mobile FCM push token
-router.post(
-    "/fcm-token",
-    auth,
-    validateRequest(notificationValidations.fcmTokenZodSchema),
-    notificationControllers.registerFcmToken
-);
+router.post("/fcm-token", auth, validateRequest(notificationValidations.fcmTokenZodSchema), notificationControllers.registerFcmToken);
 
 // Unregister mobile FCM push token on logout
-router.delete(
-    "/fcm-token",
-    auth,
-    validateRequest(notificationValidations.fcmTokenZodSchema),
-    notificationControllers.unregisterFcmToken
-);
+router.delete("/fcm-token", auth, validateRequest(notificationValidations.fcmTokenZodSchema), notificationControllers.unregisterFcmToken);
 
 // Admin only: Send individual or broadcast custom notification
-router.post(
-    "/send",
-    auth,
-    authorize(["ADMIN"]),
-    validateRequest(notificationValidations.sendNotificationZodSchema),
-    notificationControllers.sendCustomNotification
-);
+router.post("/send", auth, authorize(["ADMIN"]), validateRequest(notificationValidations.sendNotificationZodSchema), notificationControllers.sendCustomNotification);
 
 // Get paginated notifications for current user
 router.get("/", auth, notificationControllers.getMyNotifications);

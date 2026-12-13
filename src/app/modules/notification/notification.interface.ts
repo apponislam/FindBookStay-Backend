@@ -1,18 +1,7 @@
 import { Types } from "mongoose";
 import { User } from "../auth/auth.interface";
 
-export type NotificationType =
-    | "BOOKING_CREATED"
-    | "BOOKING_CONFIRMED"
-    | "BOOKING_CANCELLED"
-    | "MESSAGE_RECEIVED"
-    | "PAYMENT_SUCCESS"
-    | "REVIEW_RECEIVED"
-    | "LISTING_APPROVED"
-    | "LISTING_REJECTED"
-    | "SYSTEM_ALERT"
-    | "PROMOTION"
-    | "GENERAL";
+export type NotificationType = "BOOKING_CREATED" | "BOOKING_CONFIRMED" | "BOOKING_CANCELLED" | "MESSAGE_RECEIVED" | "PAYMENT_SUCCESS" | "REVIEW_RECEIVED" | "LISTING_APPROVED" | "LISTING_REJECTED" | "SYSTEM_ALERT" | "PROMOTION" | "GENERAL";
 
 export interface INotification {
     _id?: Types.ObjectId;

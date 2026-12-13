@@ -23,22 +23,10 @@ router.get("/", addressControllers.getAllAddresses);
 router.get("/:id", addressControllers.getAddressById);
 
 // Create new site administrative address (Admin only)
-router.post(
-    "/",
-    auth,
-    authorize(["ADMIN"]),
-    validateRequest(addressValidations.createAddressZodSchema),
-    addressControllers.createAddress
-);
+router.post("/", auth, authorize(["ADMIN"]), validateRequest(addressValidations.createAddressZodSchema), addressControllers.createAddress);
 
 // Update site administrative address (Admin only)
-router.patch(
-    "/:id",
-    auth,
-    authorize(["ADMIN"]),
-    validateRequest(addressValidations.updateAddressZodSchema),
-    addressControllers.updateAddress
-);
+router.patch("/:id", auth, authorize(["ADMIN"]), validateRequest(addressValidations.updateAddressZodSchema), addressControllers.updateAddress);
 
 // Delete site administrative address (Admin only)
 router.delete("/:id", auth, authorize(["ADMIN"]), addressControllers.deleteAddress);

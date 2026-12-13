@@ -1,0 +1,2367 @@
+[
+    {
+        "addressType": "COUNTRY",
+        "address": "Bangladesh",
+        "children": [
+            {
+                "addressType": "STATE",
+                "address": "Dhaka",
+                "children": [
+                    {
+                        "addressType": "CITY",
+                        "address": "Dhaka",
+                        "children": [
+                            {
+                                "addressType": "AREA",
+                                "address": "Gulshan",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Gulshan 1" },
+                                    { "addressType": "ZONE", "address": "Gulshan 2" },
+                                    { "addressType": "ZONE", "address": "Niketan" },
+                                    { "addressType": "ZONE", "address": "Gulshan Avenue" },
+                                    { "addressType": "ZONE", "address": "Banani-Gulshan Link Road" },
+                                    { "addressType": "ZONE", "address": "Police Plaza Area" },
+                                    { "addressType": "ZONE", "address": "Karail" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Banani",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Banani Main" },
+                                    { "addressType": "ZONE", "address": "Banani DOHS" },
+                                    { "addressType": "ZONE", "address": "Chairman Bari" },
+                                    { "addressType": "ZONE", "address": "Kemal Ataturk Avenue" },
+                                    { "addressType": "ZONE", "address": "Kakoli" },
+                                    { "addressType": "ZONE", "address": "Road 11" },
+                                    { "addressType": "ZONE", "address": "Road 27" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Baridhara",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Baridhara Diplomatic Zone" },
+                                    { "addressType": "ZONE", "address": "Baridhara DOHS" },
+                                    { "addressType": "ZONE", "address": "Baridhara J Block" },
+                                    { "addressType": "ZONE", "address": "Baridhara K Block" },
+                                    { "addressType": "ZONE", "address": "Park Road" },
+                                    { "addressType": "ZONE", "address": "Nadda" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Bashundhara R/A",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Block A" },
+                                    { "addressType": "ZONE", "address": "Block B" },
+                                    { "addressType": "ZONE", "address": "Block C" },
+                                    { "addressType": "ZONE", "address": "Block D" },
+                                    { "addressType": "ZONE", "address": "Block E" },
+                                    { "addressType": "ZONE", "address": "Block F" },
+                                    { "addressType": "ZONE", "address": "Block G" },
+                                    { "addressType": "ZONE", "address": "Block H" },
+                                    { "addressType": "ZONE", "address": "Block I" },
+                                    { "addressType": "ZONE", "address": "Block J" },
+                                    { "addressType": "ZONE", "address": "Block K" },
+                                    { "addressType": "ZONE", "address": "Block L" },
+                                    { "addressType": "ZONE", "address": "Block M" },
+                                    { "addressType": "ZONE", "address": "Block N" },
+                                    { "addressType": "ZONE", "address": "Block O" },
+                                    { "addressType": "ZONE", "address": "Block P" },
+                                    { "addressType": "ZONE", "address": "Evercare / Apollo Area" },
+                                    { "addressType": "ZONE", "address": "Bashundhara Gate" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Vatara",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Notun Bazar" },
+                                    { "addressType": "ZONE", "address": "Madani Avenue" },
+                                    { "addressType": "ZONE", "address": "Solmaid" },
+                                    { "addressType": "ZONE", "address": "Jagannathpur" },
+                                    { "addressType": "ZONE", "address": "Kuril Bishwa Road" },
+                                    { "addressType": "ZONE", "address": "Sayednagar" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Uttara",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Sector 1" },
+                                    { "addressType": "ZONE", "address": "Sector 2" },
+                                    { "addressType": "ZONE", "address": "Sector 3" },
+                                    { "addressType": "ZONE", "address": "Sector 4" },
+                                    { "addressType": "ZONE", "address": "Sector 5" },
+                                    { "addressType": "ZONE", "address": "Sector 6" },
+                                    { "addressType": "ZONE", "address": "Sector 7" },
+                                    { "addressType": "ZONE", "address": "Sector 8" },
+                                    { "addressType": "ZONE", "address": "Sector 9" },
+                                    { "addressType": "ZONE", "address": "Sector 10" },
+                                    { "addressType": "ZONE", "address": "Sector 11" },
+                                    { "addressType": "ZONE", "address": "Sector 12" },
+                                    { "addressType": "ZONE", "address": "Sector 13" },
+                                    { "addressType": "ZONE", "address": "Sector 14" },
+                                    { "addressType": "ZONE", "address": "Sector 15" },
+                                    { "addressType": "ZONE", "address": "Sector 16" },
+                                    { "addressType": "ZONE", "address": "Sector 17" },
+                                    { "addressType": "ZONE", "address": "Sector 18" },
+                                    { "addressType": "ZONE", "address": "Diabari" },
+                                    { "addressType": "ZONE", "address": "Abdullahpur" },
+                                    { "addressType": "ZONE", "address": "Azampur" },
+                                    { "addressType": "ZONE", "address": "House Building" },
+                                    { "addressType": "ZONE", "address": "Jasimuddin" },
+                                    { "addressType": "ZONE", "address": "Rajlokkhi" },
+                                    { "addressType": "ZONE", "address": "Ranavola" },
+                                    { "addressType": "ZONE", "address": "Kamarpara" },
+                                    { "addressType": "ZONE", "address": "Khalpar" },
+                                    { "addressType": "ZONE", "address": "Sonargaon Janapath" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Dakshinkhan",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Ashkona" },
+                                    { "addressType": "ZONE", "address": "Kawla" },
+                                    { "addressType": "ZONE", "address": "Faydabad" },
+                                    { "addressType": "ZONE", "address": "Kawlartek" },
+                                    { "addressType": "ZONE", "address": "Dakshinkhan Bazar" },
+                                    { "addressType": "ZONE", "address": "Gawair" },
+                                    { "addressType": "ZONE", "address": "Prembagan" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Uttarkhan",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Masterpara" },
+                                    { "addressType": "ZONE", "address": "Noyanagar" },
+                                    { "addressType": "ZONE", "address": "Mazar Chowk" },
+                                    { "addressType": "ZONE", "address": "Helal Market" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Turag",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Dhour" },
+                                    { "addressType": "ZONE", "address": "Baunia" },
+                                    { "addressType": "ZONE", "address": "Beribandh" },
+                                    { "addressType": "ZONE", "address": "Nishatnagar" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Airport",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Hajj Camp" },
+                                    { "addressType": "ZONE", "address": "Airport Roundabout" },
+                                    { "addressType": "ZONE", "address": "Civil Aviation Colony" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Khilkhet",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Nikunja 1" },
+                                    { "addressType": "ZONE", "address": "Nikunja 2" },
+                                    { "addressType": "ZONE", "address": "Namapara" },
+                                    { "addressType": "ZONE", "address": "Lake City Concord" },
+                                    { "addressType": "ZONE", "address": "Joar Sahara" },
+                                    { "addressType": "ZONE", "address": "Khilkhet Bazar" },
+                                    { "addressType": "ZONE", "address": "Pink City" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Cantonment",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Dhaka Cantonment" },
+                                    { "addressType": "ZONE", "address": "Kurmitola" },
+                                    { "addressType": "ZONE", "address": "Manikdi" },
+                                    { "addressType": "ZONE", "address": "Matikata" },
+                                    { "addressType": "ZONE", "address": "ECB Chattar" },
+                                    { "addressType": "ZONE", "address": "Balughat" },
+                                    { "addressType": "ZONE", "address": "Sainik Club" },
+                                    { "addressType": "ZONE", "address": "Zia Colony" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Bhashantek",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Bhashantek" },
+                                    { "addressType": "ZONE", "address": "Dhamalkot" },
+                                    { "addressType": "ZONE", "address": "West Bhashantek" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Mirpur",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Mirpur 1" },
+                                    { "addressType": "ZONE", "address": "Mirpur 2" },
+                                    { "addressType": "ZONE", "address": "Mirpur 6" },
+                                    { "addressType": "ZONE", "address": "Mirpur 7" },
+                                    { "addressType": "ZONE", "address": "Mirpur 10" },
+                                    { "addressType": "ZONE", "address": "Mirpur 11" },
+                                    { "addressType": "ZONE", "address": "Mirpur 12" },
+                                    { "addressType": "ZONE", "address": "Mirpur 13" },
+                                    { "addressType": "ZONE", "address": "Mirpur 14" },
+                                    { "addressType": "ZONE", "address": "Mirpur 15" },
+                                    { "addressType": "ZONE", "address": "Mirpur DOHS" },
+                                    { "addressType": "ZONE", "address": "Paikpara" },
+                                    { "addressType": "ZONE", "address": "Monipur" },
+                                    { "addressType": "ZONE", "address": "Pirerbagh" },
+                                    { "addressType": "ZONE", "address": "Ahmed Nagar" },
+                                    { "addressType": "ZONE", "address": "Tolarbagh" },
+                                    { "addressType": "ZONE", "address": "Shialbari" },
+                                    { "addressType": "ZONE", "address": "Ansar Camp" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Pallabi",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Pallabi" },
+                                    { "addressType": "ZONE", "address": "Kalshi" },
+                                    { "addressType": "ZONE", "address": "Eastern Housing" },
+                                    { "addressType": "ZONE", "address": "Bauniabadh" },
+                                    { "addressType": "ZONE", "address": "Sangbadik Colony" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Rupnagar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Rupnagar R/A" },
+                                    { "addressType": "ZONE", "address": "Duipara" },
+                                    { "addressType": "ZONE", "address": "Arambagh Housing" },
+                                    { "addressType": "ZONE", "address": "BUBT Campus Area" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Kafrul",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Kazipara" },
+                                    { "addressType": "ZONE", "address": "Shewrapara" },
+                                    { "addressType": "ZONE", "address": "Ibrahimpur" },
+                                    { "addressType": "ZONE", "address": "Taltola" },
+                                    { "addressType": "ZONE", "address": "Kochukhet" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Shah Ali",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Shah Ali Bagh" },
+                                    { "addressType": "ZONE", "address": "Mazar Road" },
+                                    { "addressType": "ZONE", "address": "Gudaraghat" },
+                                    { "addressType": "ZONE", "address": "Zoo Road" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Darus Salam",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Kallyanpur" },
+                                    { "addressType": "ZONE", "address": "Gabtoli" },
+                                    { "addressType": "ZONE", "address": "Technical More" },
+                                    { "addressType": "ZONE", "address": "Ananda Nagar" },
+                                    { "addressType": "ZONE", "address": "South Kallyanpur" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Sher-e-Bangla Nagar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Agargaon" },
+                                    { "addressType": "ZONE", "address": "Shyamoli" },
+                                    { "addressType": "ZONE", "address": "West Nakhalpara" },
+                                    { "addressType": "ZONE", "address": "East Nakhalpara" },
+                                    { "addressType": "ZONE", "address": "Tallabag" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Shyamoli",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Shyamoli Square" },
+                                    { "addressType": "ZONE", "address": "Ring Road" },
+                                    { "addressType": "ZONE", "address": "Kallyanpur Housing" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Agargaon",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Taltola (Agargaon)" },
+                                    { "addressType": "ZONE", "address": "BNP Bazar" },
+                                    { "addressType": "ZONE", "address": "IDB Bhaban Area" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Mohakhali",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Mohakhali DOHS" },
+                                    { "addressType": "ZONE", "address": "Wireless Gate" },
+                                    { "addressType": "ZONE", "address": "Amtoli" },
+                                    { "addressType": "ZONE", "address": "TB Gate" },
+                                    { "addressType": "ZONE", "address": "Niketon Gate" },
+                                    { "addressType": "ZONE", "address": "Mohakhali Bus Terminal Area" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Tejgaon",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Tejgaon Industrial Area" },
+                                    { "addressType": "ZONE", "address": "Nabisco" },
+                                    { "addressType": "ZONE", "address": "Kunipara" },
+                                    { "addressType": "ZONE", "address": "Tejkunipara" },
+                                    { "addressType": "ZONE", "address": "Karwan Bazar" },
+                                    { "addressType": "ZONE", "address": "Begunbari" },
+                                    { "addressType": "ZONE", "address": "Love Road" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Farmgate",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Farmgate Main" },
+                                    { "addressType": "ZONE", "address": "Indira Road" },
+                                    { "addressType": "ZONE", "address": "Monipuri Para" },
+                                    { "addressType": "ZONE", "address": "Raja Bazar" },
+                                    { "addressType": "ZONE", "address": "Khamarbari" },
+                                    { "addressType": "ZONE", "address": "Tejturi Bazar" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Dhanmondi",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Dhanmondi 27" },
+                                    { "addressType": "ZONE", "address": "Dhanmondi 15" },
+                                    { "addressType": "ZONE", "address": "Dhanmondi 32" },
+                                    { "addressType": "ZONE", "address": "Road 2" },
+                                    { "addressType": "ZONE", "address": "Road 4" },
+                                    { "addressType": "ZONE", "address": "Road 6" },
+                                    { "addressType": "ZONE", "address": "Road 8" },
+                                    { "addressType": "ZONE", "address": "Road 9/A" },
+                                    { "addressType": "ZONE", "address": "Road 10/A" },
+                                    { "addressType": "ZONE", "address": "Road 11/A" },
+                                    { "addressType": "ZONE", "address": "Road 12/A" },
+                                    { "addressType": "ZONE", "address": "Satmasjid Road" },
+                                    { "addressType": "ZONE", "address": "Shankar" },
+                                    { "addressType": "ZONE", "address": "Jigatola" },
+                                    { "addressType": "ZONE", "address": "Sobhanbagh" },
+                                    { "addressType": "ZONE", "address": "Science Lab" },
+                                    { "addressType": "ZONE", "address": "West Dhanmondi" },
+                                    { "addressType": "ZONE", "address": "Abahani Field Area" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Kalabagan",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Kalabagan" },
+                                    { "addressType": "ZONE", "address": "Lake Circus" },
+                                    { "addressType": "ZONE", "address": "Panthapath" },
+                                    { "addressType": "ZONE", "address": "Green Road" },
+                                    { "addressType": "ZONE", "address": "Kathalbagan" },
+                                    { "addressType": "ZONE", "address": "Dolphin Goli" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "New Market",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Elephant Road" },
+                                    { "addressType": "ZONE", "address": "Nilkhet" },
+                                    { "addressType": "ZONE", "address": "Katabon" },
+                                    { "addressType": "ZONE", "address": "Hatirpool" },
+                                    { "addressType": "ZONE", "address": "Pilkhana" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Mohammadpur",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Lalmatia" },
+                                    { "addressType": "ZONE", "address": "Asad Gate" },
+                                    { "addressType": "ZONE", "address": "Tajmahal Road" },
+                                    { "addressType": "ZONE", "address": "Noorjahan Road" },
+                                    { "addressType": "ZONE", "address": "Iqbal Road" },
+                                    { "addressType": "ZONE", "address": "Town Hall" },
+                                    { "addressType": "ZONE", "address": "Babar Road" },
+                                    { "addressType": "ZONE", "address": "Japan Garden City" },
+                                    { "addressType": "ZONE", "address": "Chandrima Model Town" },
+                                    { "addressType": "ZONE", "address": "Mohammadiya Housing" },
+                                    { "addressType": "ZONE", "address": "Kaderabad Housing" },
+                                    { "addressType": "ZONE", "address": "Satmasjid Housing" },
+                                    { "addressType": "ZONE", "address": "Nabinagar Housing" },
+                                    { "addressType": "ZONE", "address": "Future Town" },
+                                    { "addressType": "ZONE", "address": "Bosila" },
+                                    { "addressType": "ZONE", "address": "Dhaka Uddan" },
+                                    { "addressType": "ZONE", "address": "Rayer Bazar" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Adabor",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Adabor" },
+                                    { "addressType": "ZONE", "address": "Baitul Aman Housing" },
+                                    { "addressType": "ZONE", "address": "PC Culture Housing" },
+                                    { "addressType": "ZONE", "address": "Shekhertek" },
+                                    { "addressType": "ZONE", "address": "Mansurabad" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Hazaribagh",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Hazaribagh" },
+                                    { "addressType": "ZONE", "address": "Tannery More" },
+                                    { "addressType": "ZONE", "address": "Nawabganj" },
+                                    { "addressType": "ZONE", "address": "Zigatola Extension" },
+                                    { "addressType": "ZONE", "address": "Madhubazar" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Badda",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Uttar Badda" },
+                                    { "addressType": "ZONE", "address": "Middle Badda" },
+                                    { "addressType": "ZONE", "address": "South Badda" },
+                                    { "addressType": "ZONE", "address": "Merul Badda" },
+                                    { "addressType": "ZONE", "address": "Satarkul" },
+                                    { "addressType": "ZONE", "address": "Link Road" },
+                                    { "addressType": "ZONE", "address": "Hossain Market" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Aftabnagar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Block A" },
+                                    { "addressType": "ZONE", "address": "Block B" },
+                                    { "addressType": "ZONE", "address": "Block C" },
+                                    { "addressType": "ZONE", "address": "Block D" },
+                                    { "addressType": "ZONE", "address": "Block E" },
+                                    { "addressType": "ZONE", "address": "Block F" },
+                                    { "addressType": "ZONE", "address": "Block G" },
+                                    { "addressType": "ZONE", "address": "Block H" },
+                                    { "addressType": "ZONE", "address": "Block J" },
+                                    { "addressType": "ZONE", "address": "Block K" },
+                                    { "addressType": "ZONE", "address": "Block L" },
+                                    { "addressType": "ZONE", "address": "Block M" },
+                                    { "addressType": "ZONE", "address": "EWU Campus Area" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Banasree",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Block A" },
+                                    { "addressType": "ZONE", "address": "Block B" },
+                                    { "addressType": "ZONE", "address": "Block C" },
+                                    { "addressType": "ZONE", "address": "Block D" },
+                                    { "addressType": "ZONE", "address": "Block E" },
+                                    { "addressType": "ZONE", "address": "Block F" },
+                                    { "addressType": "ZONE", "address": "Block G" },
+                                    { "addressType": "ZONE", "address": "Block H" },
+                                    { "addressType": "ZONE", "address": "Block J" },
+                                    { "addressType": "ZONE", "address": "South Banasree" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Rampura",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "East Rampura" },
+                                    { "addressType": "ZONE", "address": "West Rampura" },
+                                    { "addressType": "ZONE", "address": "Ulon" },
+                                    { "addressType": "ZONE", "address": "Mahanagar Project" },
+                                    { "addressType": "ZONE", "address": "Rampura Bazar" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Hatirjheel",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Modhubag" },
+                                    { "addressType": "ZONE", "address": "Moghbazar Wireless" },
+                                    { "addressType": "ZONE", "address": "Ulon Road" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Khilgaon",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Taltola" },
+                                    { "addressType": "ZONE", "address": "Goran" },
+                                    { "addressType": "ZONE", "address": "Tilpapara" },
+                                    { "addressType": "ZONE", "address": "Meradia" },
+                                    { "addressType": "ZONE", "address": "Nandipara" },
+                                    { "addressType": "ZONE", "address": "Khilgaon Block A" },
+                                    { "addressType": "ZONE", "address": "Khilgaon Block B" },
+                                    { "addressType": "ZONE", "address": "Khilgaon Block C" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Sabujbagh",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Basabo" },
+                                    { "addressType": "ZONE", "address": "Madartek" },
+                                    { "addressType": "ZONE", "address": "Kadamtola" },
+                                    { "addressType": "ZONE", "address": "Rajarbagh (Sabujbagh)" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Mugda",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "North Mugda" },
+                                    { "addressType": "ZONE", "address": "South Mugda" },
+                                    { "addressType": "ZONE", "address": "Maniknagar" },
+                                    { "addressType": "ZONE", "address": "Manda" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Shahjahanpur",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Malibagh" },
+                                    { "addressType": "ZONE", "address": "Shahjahanpur" },
+                                    { "addressType": "ZONE", "address": "Rajarbagh" },
+                                    { "addressType": "ZONE", "address": "Mouchak" },
+                                    { "addressType": "ZONE", "address": "Shantibagh" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Ramna",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Eskaton" },
+                                    { "addressType": "ZONE", "address": "Maghbazar" },
+                                    { "addressType": "ZONE", "address": "Bailey Road" },
+                                    { "addressType": "ZONE", "address": "Shantinagar" },
+                                    { "addressType": "ZONE", "address": "Kakrail" },
+                                    { "addressType": "ZONE", "address": "Paribagh" },
+                                    { "addressType": "ZONE", "address": "Siddheswari" },
+                                    { "addressType": "ZONE", "address": "Minto Road" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Shahbagh",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Shahbagh" },
+                                    { "addressType": "ZONE", "address": "Segunbagicha" },
+                                    { "addressType": "ZONE", "address": "DU Campus Area" },
+                                    { "addressType": "ZONE", "address": "Banglamotor" },
+                                    { "addressType": "ZONE", "address": "Matsya Bhaban" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Paltan",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Purana Paltan" },
+                                    { "addressType": "ZONE", "address": "Naya Paltan" },
+                                    { "addressType": "ZONE", "address": "Bijoynagar" },
+                                    { "addressType": "ZONE", "address": "Topkhana Road" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Motijheel",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Motijheel C/A" },
+                                    { "addressType": "ZONE", "address": "Arambagh" },
+                                    { "addressType": "ZONE", "address": "Fakirapool" },
+                                    { "addressType": "ZONE", "address": "Dilkusha" },
+                                    { "addressType": "ZONE", "address": "Kamalapur" },
+                                    { "addressType": "ZONE", "address": "Gopibagh" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Wari",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Wari" },
+                                    { "addressType": "ZONE", "address": "Rankin Street" },
+                                    { "addressType": "ZONE", "address": "Tikatuli" },
+                                    { "addressType": "ZONE", "address": "Hatkhola" },
+                                    { "addressType": "ZONE", "address": "Tipu Sultan Road" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Sutrapur",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Narinda" },
+                                    { "addressType": "ZONE", "address": "Laxmibazar" },
+                                    { "addressType": "ZONE", "address": "Farashganj" },
+                                    { "addressType": "ZONE", "address": "Kagjitola" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Gendaria",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Gendaria" },
+                                    { "addressType": "ZONE", "address": "Doyaganj" },
+                                    { "addressType": "ZONE", "address": "Dhupkhola" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Kotwali",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Sadarghat" },
+                                    { "addressType": "ZONE", "address": "Islampur" },
+                                    { "addressType": "ZONE", "address": "Patuatuli" },
+                                    { "addressType": "ZONE", "address": "Banglabazar" },
+                                    { "addressType": "ZONE", "address": "Tantibazar" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Bangsal",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Bangsal" },
+                                    { "addressType": "ZONE", "address": "Gulistan" },
+                                    { "addressType": "ZONE", "address": "Nazira Bazar" },
+                                    { "addressType": "ZONE", "address": "Siddique Bazar" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Chawkbazar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Chawkbazar" },
+                                    { "addressType": "ZONE", "address": "Mitford" },
+                                    { "addressType": "ZONE", "address": "Urdu Road" },
+                                    { "addressType": "ZONE", "address": "Armanitola" },
+                                    { "addressType": "ZONE", "address": "Imamganj" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Lalbagh",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Lalbagh" },
+                                    { "addressType": "ZONE", "address": "Azimpur" },
+                                    { "addressType": "ZONE", "address": "Bakshibazar" },
+                                    { "addressType": "ZONE", "address": "Palashi" },
+                                    { "addressType": "ZONE", "address": "BUET Area" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Kamrangirchar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Kamrangirchar" },
+                                    { "addressType": "ZONE", "address": "Ashrafabad" },
+                                    { "addressType": "ZONE", "address": "Madinabag" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Jatrabari",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Jatrabari" },
+                                    { "addressType": "ZONE", "address": "Sayedabad" },
+                                    { "addressType": "ZONE", "address": "Dholairpar" },
+                                    { "addressType": "ZONE", "address": "Kazla" },
+                                    { "addressType": "ZONE", "address": "Shanir Akhra" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Shyampur",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Jurain" },
+                                    { "addressType": "ZONE", "address": "Postogola" },
+                                    { "addressType": "ZONE", "address": "Shyampur" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Kadamtali",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Rayerbagh" },
+                                    { "addressType": "ZONE", "address": "Donia" },
+                                    { "addressType": "ZONE", "address": "Matuail" },
+                                    { "addressType": "ZONE", "address": "Muradpur (Kadamtali)" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Demra",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Demra" },
+                                    { "addressType": "ZONE", "address": "Konapara" },
+                                    { "addressType": "ZONE", "address": "Sarulia" },
+                                    { "addressType": "ZONE", "address": "Staff Quarter" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Savar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Savar Bazar" },
+                                    { "addressType": "ZONE", "address": "Bank Town" },
+                                    { "addressType": "ZONE", "address": "Genda" },
+                                    { "addressType": "ZONE", "address": "Radio Colony" },
+                                    { "addressType": "ZONE", "address": "Thana Stand" },
+                                    { "addressType": "ZONE", "address": "Ashulia" },
+                                    { "addressType": "ZONE", "address": "Jamgora" },
+                                    { "addressType": "ZONE", "address": "Baipail" },
+                                    { "addressType": "ZONE", "address": "Nabinagar" },
+                                    { "addressType": "ZONE", "address": "Hemayetpur" },
+                                    { "addressType": "ZONE", "address": "Amin Bazar" },
+                                    { "addressType": "ZONE", "address": "Birulia" },
+                                    { "addressType": "ZONE", "address": "Jahangirnagar Area" },
+                                    { "addressType": "ZONE", "address": "DEPZ" },
+                                    { "addressType": "ZONE", "address": "Zirabo" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Keraniganj",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Jinjira" },
+                                    { "addressType": "ZONE", "address": "Hasnabad" },
+                                    { "addressType": "ZONE", "address": "Bashundhara Riverview" },
+                                    { "addressType": "ZONE", "address": "Kadamtoli (Keraniganj)" },
+                                    { "addressType": "ZONE", "address": "Aganagar" },
+                                    { "addressType": "ZONE", "address": "Ati Bazar" },
+                                    { "addressType": "ZONE", "address": "Konda" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Dhamrai",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Dhamrai Bazar" },
+                                    { "addressType": "ZONE", "address": "Kalampur" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Dohar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Joypara" },
+                                    { "addressType": "ZONE", "address": "Muksudpur" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Nawabganj",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "KolaKopa" },
+                                    { "addressType": "ZONE", "address": "Bandura" }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Gazipur",
+                        "children": [
+                            {
+                                "addressType": "AREA",
+                                "address": "Gazipur Sadar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Joydebpur" },
+                                    { "addressType": "ZONE", "address": "DUET Area" },
+                                    { "addressType": "ZONE", "address": "Shib Bari" },
+                                    { "addressType": "ZONE", "address": "Rajendrapur" },
+                                    { "addressType": "ZONE", "address": "Salna" },
+                                    { "addressType": "ZONE", "address": "Bhabanipur" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Bason",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Chandona Chowrasta" },
+                                    { "addressType": "ZONE", "address": "Bhogra Bypass" },
+                                    { "addressType": "ZONE", "address": "Jogitola" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Gacha",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Board Bazar" },
+                                    { "addressType": "ZONE", "address": "National University Area" },
+                                    { "addressType": "ZONE", "address": "IUT Area" },
+                                    { "addressType": "ZONE", "address": "Boro Bari" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Tongi East",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Tongi Bazar" },
+                                    { "addressType": "ZONE", "address": "Station Road" },
+                                    { "addressType": "ZONE", "address": "College Gate" },
+                                    { "addressType": "ZONE", "address": "Dattapara" },
+                                    { "addressType": "ZONE", "address": "Ershad Nagar" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Tongi West",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Cherag Ali" },
+                                    { "addressType": "ZONE", "address": "Mill Gate" },
+                                    { "addressType": "ZONE", "address": "Hossain Market" },
+                                    { "addressType": "ZONE", "address": "Auchpara" },
+                                    { "addressType": "ZONE", "address": "Sataish" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Konabari",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Konabari Bazar" },
+                                    { "addressType": "ZONE", "address": "BSCIC Industrial Area" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Kashimpur",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Zirani Bazar" },
+                                    { "addressType": "ZONE", "address": "Kashimpur Bazar" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Pubail",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Mirer Bazar" },
+                                    { "addressType": "ZONE", "address": "Pubail Bazar" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Kaliakoir",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Chandra" },
+                                    { "addressType": "ZONE", "address": "Safipur" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Kaliganj" },
+                            { "addressType": "AREA", "address": "Kapasia" },
+                            {
+                                "addressType": "AREA",
+                                "address": "Sreepur",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Mawna" },
+                                    { "addressType": "ZONE", "address": "Sreepur Bazar" }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Narayanganj",
+                        "children": [
+                            {
+                                "addressType": "AREA",
+                                "address": "Narayanganj Sadar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Chashara" },
+                                    { "addressType": "ZONE", "address": "Khanpur" },
+                                    { "addressType": "ZONE", "address": "Amlapara" },
+                                    { "addressType": "ZONE", "address": "Deobhog" },
+                                    { "addressType": "ZONE", "address": "Bhuigor" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Fatullah",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Jalkuri" },
+                                    { "addressType": "ZONE", "address": "Pagla" },
+                                    { "addressType": "ZONE", "address": "Shibu Market" },
+                                    { "addressType": "ZONE", "address": "Post Office Road" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Siddhirganj",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Signboard" },
+                                    { "addressType": "ZONE", "address": "Chittagong Road" },
+                                    { "addressType": "ZONE", "address": "Shimrail" },
+                                    { "addressType": "ZONE", "address": "Sanarpar" },
+                                    { "addressType": "ZONE", "address": "Adamjee EPZ" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Bandar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Madanpur" },
+                                    { "addressType": "ZONE", "address": "Nabiganj" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Rupganj",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Purbachal" },
+                                    { "addressType": "ZONE", "address": "Kanchan" },
+                                    { "addressType": "ZONE", "address": "Bhulta / Gawsia" },
+                                    { "addressType": "ZONE", "address": "Tarabo" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Sonargaon",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Kanchpur" },
+                                    { "addressType": "ZONE", "address": "Mograpara" },
+                                    { "addressType": "ZONE", "address": "Panam City" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Araihazar" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Tangail",
+                        "children": [
+                            {
+                                "addressType": "AREA",
+                                "address": "Tangail Sadar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Nirala More" },
+                                    { "addressType": "ZONE", "address": "Santosh (MBSTU Area)" },
+                                    { "addressType": "ZONE", "address": "Sabalia" },
+                                    { "addressType": "ZONE", "address": "Victoria Road" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Basail" },
+                            { "addressType": "AREA", "address": "Bhuapur" },
+                            { "addressType": "AREA", "address": "Delduar" },
+                            { "addressType": "AREA", "address": "Dhanbari" },
+                            { "addressType": "AREA", "address": "Ghatail" },
+                            { "addressType": "AREA", "address": "Gopalpur" },
+                            { "addressType": "AREA", "address": "Kalihati", "children": [{ "addressType": "ZONE", "address": "Elenga" }] },
+                            { "addressType": "AREA", "address": "Madhupur" },
+                            { "addressType": "AREA", "address": "Mirzapur" },
+                            { "addressType": "AREA", "address": "Nagarpur" },
+                            { "addressType": "AREA", "address": "Sakhipur" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Narsingdi",
+                        "children": [
+                            {
+                                "addressType": "AREA",
+                                "address": "Narsingdi Sadar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Velanagar" },
+                                    { "addressType": "ZONE", "address": "Brahmandi" },
+                                    { "addressType": "ZONE", "address": "Madhabdi" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Belabo" },
+                            { "addressType": "AREA", "address": "Monohardi" },
+                            { "addressType": "AREA", "address": "Palash", "children": [{ "addressType": "ZONE", "address": "Ghorashal" }] },
+                            { "addressType": "AREA", "address": "Raipura" },
+                            { "addressType": "AREA", "address": "Shibpur" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Munshiganj",
+                        "children": [
+                            { "addressType": "AREA", "address": "Munshiganj Sadar", "children": [{ "addressType": "ZONE", "address": "Mirkadim" }] },
+                            { "addressType": "AREA", "address": "Gazaria" },
+                            { "addressType": "AREA", "address": "Lauhajang", "children": [{ "addressType": "ZONE", "address": "Mawa" }] },
+                            { "addressType": "AREA", "address": "Sirajdikhan", "children": [{ "addressType": "ZONE", "address": "Nimtola" }] },
+                            { "addressType": "AREA", "address": "Sreenagar" },
+                            { "addressType": "AREA", "address": "Tongibari" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Manikganj",
+                        "children": [
+                            { "addressType": "AREA", "address": "Manikganj Sadar", "children": [{ "addressType": "ZONE", "address": "Manikganj Bus Stand" }] },
+                            { "addressType": "AREA", "address": "Daulatpur" },
+                            { "addressType": "AREA", "address": "Ghior" },
+                            { "addressType": "AREA", "address": "Harirampur" },
+                            { "addressType": "AREA", "address": "Saturia" },
+                            { "addressType": "AREA", "address": "Shibalaya", "children": [{ "addressType": "ZONE", "address": "Paturia" }] },
+                            { "addressType": "AREA", "address": "Singair" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Kishoreganj",
+                        "children": [
+                            {
+                                "addressType": "AREA",
+                                "address": "Kishoreganj Sadar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Gouranga Bazar" },
+                                    { "addressType": "ZONE", "address": "Station Road" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Austagram" },
+                            { "addressType": "AREA", "address": "Bajitpur" },
+                            { "addressType": "AREA", "address": "Bhairab" },
+                            { "addressType": "AREA", "address": "Hossainpur" },
+                            { "addressType": "AREA", "address": "Itna" },
+                            { "addressType": "AREA", "address": "Karimganj" },
+                            { "addressType": "AREA", "address": "Katiadi" },
+                            { "addressType": "AREA", "address": "Kuliarchar" },
+                            { "addressType": "AREA", "address": "Mithamain" },
+                            { "addressType": "AREA", "address": "Nikli" },
+                            { "addressType": "AREA", "address": "Pakundia" },
+                            { "addressType": "AREA", "address": "Tarail" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Faridpur",
+                        "children": [
+                            {
+                                "addressType": "AREA",
+                                "address": "Faridpur Sadar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Jhiltooly" },
+                                    { "addressType": "ZONE", "address": "Goalchamot" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Alfadanga" },
+                            { "addressType": "AREA", "address": "Bhanga" },
+                            { "addressType": "AREA", "address": "Boalmari" },
+                            { "addressType": "AREA", "address": "Charbhadrasan" },
+                            { "addressType": "AREA", "address": "Madhukhali" },
+                            { "addressType": "AREA", "address": "Nagarkanda" },
+                            { "addressType": "AREA", "address": "Sadarpur" },
+                            { "addressType": "AREA", "address": "Saltha" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Gopalganj",
+                        "children": [
+                            { "addressType": "AREA", "address": "Gopalganj Sadar" },
+                            { "addressType": "AREA", "address": "Kashiani" },
+                            { "addressType": "AREA", "address": "Kotalipara" },
+                            { "addressType": "AREA", "address": "Muksudpur" },
+                            { "addressType": "AREA", "address": "Tungipara" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Madaripur",
+                        "children": [
+                            { "addressType": "AREA", "address": "Madaripur Sadar" },
+                            { "addressType": "AREA", "address": "Kalkini" },
+                            { "addressType": "AREA", "address": "Dasar" },
+                            { "addressType": "AREA", "address": "Rajoir" },
+                            { "addressType": "AREA", "address": "Shibchar" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Rajbari",
+                        "children": [
+                            { "addressType": "AREA", "address": "Rajbari Sadar" },
+                            { "addressType": "AREA", "address": "Baliakandi" },
+                            { "addressType": "AREA", "address": "Goalanda", "children": [{ "addressType": "ZONE", "address": "Daulatdia" }] },
+                            { "addressType": "AREA", "address": "Kalukhali" },
+                            { "addressType": "AREA", "address": "Pangsha" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Shariatpur",
+                        "children": [
+                            { "addressType": "AREA", "address": "Shariatpur Sadar" },
+                            { "addressType": "AREA", "address": "Bhedarganj" },
+                            { "addressType": "AREA", "address": "Damudya" },
+                            { "addressType": "AREA", "address": "Gosairhat" },
+                            { "addressType": "AREA", "address": "Naria" },
+                            { "addressType": "AREA", "address": "Zajira" }
+                        ]
+                    }
+                ]
+            },
+            {
+                "addressType": "STATE",
+                "address": "Chattogram",
+                "children": [
+                    {
+                        "addressType": "CITY",
+                        "address": "Chattogram",
+                        "children": [
+                            {
+                                "addressType": "AREA",
+                                "address": "Khulshi",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "North Khulshi" },
+                                    { "addressType": "ZONE", "address": "South Khulshi" },
+                                    { "addressType": "ZONE", "address": "GEC Circle" },
+                                    { "addressType": "ZONE", "address": "WASA Circle" },
+                                    { "addressType": "ZONE", "address": "Nasirabad Housing" },
+                                    { "addressType": "ZONE", "address": "Zakir Hossain Road" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Panchlaish",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Panchlaish R/A" },
+                                    { "addressType": "ZONE", "address": "Sugandha R/A" },
+                                    { "addressType": "ZONE", "address": "Probortok Circle" },
+                                    { "addressType": "ZONE", "address": "2 No Gate" },
+                                    { "addressType": "ZONE", "address": "Sholoshahar" },
+                                    { "addressType": "ZONE", "address": "Muradpur" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Kotwali",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Jamalkhan" },
+                                    { "addressType": "ZONE", "address": "Anderkilla" },
+                                    { "addressType": "ZONE", "address": "Lalkhan Bazar" },
+                                    { "addressType": "ZONE", "address": "Dewanbazar" },
+                                    { "addressType": "ZONE", "address": "Rahmatgonj" },
+                                    { "addressType": "ZONE", "address": "Enayet Bazar" },
+                                    { "addressType": "ZONE", "address": "New Market" },
+                                    { "addressType": "ZONE", "address": "Chashma Hill" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Chandgaon",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Chandgaon R/A" },
+                                    { "addressType": "ZONE", "address": "Bahaddarhat" },
+                                    { "addressType": "ZONE", "address": "Mohura" },
+                                    { "addressType": "ZONE", "address": "Kalurghat" },
+                                    { "addressType": "ZONE", "address": "Badurtola" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Double Mooring",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Agrabad C/A" },
+                                    { "addressType": "ZONE", "address": "Dewanhat" },
+                                    { "addressType": "ZONE", "address": "Tigerpass" },
+                                    { "addressType": "ZONE", "address": "Pathantooly" },
+                                    { "addressType": "ZONE", "address": "Firingee Bazar" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Halishahar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Block A" },
+                                    { "addressType": "ZONE", "address": "Block B" },
+                                    { "addressType": "ZONE", "address": "Block C" },
+                                    { "addressType": "ZONE", "address": "Block D" },
+                                    { "addressType": "ZONE", "address": "Block E" },
+                                    { "addressType": "ZONE", "address": "Block F" },
+                                    { "addressType": "ZONE", "address": "Block G" },
+                                    { "addressType": "ZONE", "address": "Block H" },
+                                    { "addressType": "ZONE", "address": "Block K" },
+                                    { "addressType": "ZONE", "address": "Boropol" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Chawkbazar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Mehedibag" },
+                                    { "addressType": "ZONE", "address": "Kapashgola" },
+                                    { "addressType": "ZONE", "address": "Chateswari Road" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Bakalia",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "East Bakalia" },
+                                    { "addressType": "ZONE", "address": "West Bakalia" },
+                                    { "addressType": "ZONE", "address": "South Bakalia" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Bayezid Bostami",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Oxygen" },
+                                    { "addressType": "ZONE", "address": "Jalalabad" },
+                                    { "addressType": "ZONE", "address": "Shershah Colony" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Pahartali",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Saraipara" },
+                                    { "addressType": "ZONE", "address": "Wireless Colony" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Akbarshah",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Foy's Lake" },
+                                    { "addressType": "ZONE", "address": "Firoz Shah Colony" },
+                                    { "addressType": "ZONE", "address": "City Gate" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Bandar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Nimtala" },
+                                    { "addressType": "ZONE", "address": "Saltgola" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "EPZ",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Bandar Tila" },
+                                    { "addressType": "ZONE", "address": "CEPZ Area" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Patenga",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Patenga Sea Beach" },
+                                    { "addressType": "ZONE", "address": "Katgor" },
+                                    { "addressType": "ZONE", "address": "Airport Area" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Sadarghat" },
+                            { "addressType": "AREA", "address": "Karnaphuli" },
+                            { "addressType": "AREA", "address": "Anowara", "children": [{ "addressType": "ZONE", "address": "Parki Beach" }] },
+                            { "addressType": "AREA", "address": "Banshkhali" },
+                            { "addressType": "AREA", "address": "Boalkhali" },
+                            { "addressType": "AREA", "address": "Chandanaish" },
+                            { "addressType": "AREA", "address": "Fatikchhari" },
+                            { "addressType": "AREA", "address": "Hathazari", "children": [{ "addressType": "ZONE", "address": "Chattogram University Area" }] },
+                            { "addressType": "AREA", "address": "Lohagara" },
+                            { "addressType": "AREA", "address": "Mirsharai" },
+                            { "addressType": "AREA", "address": "Patiya" },
+                            { "addressType": "AREA", "address": "Rangunia" },
+                            { "addressType": "AREA", "address": "Raozan" },
+                            { "addressType": "AREA", "address": "Sandwip" },
+                            { "addressType": "AREA", "address": "Satkania" },
+                            {
+                                "addressType": "AREA",
+                                "address": "Sitakunda",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Chandranath Area" },
+                                    { "addressType": "ZONE", "address": "Bhatiary" }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Cox's Bazar",
+                        "children": [
+                            {
+                                "addressType": "AREA",
+                                "address": "Cox's Bazar Sadar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Kolatoli" },
+                                    { "addressType": "ZONE", "address": "Sugandha Point" },
+                                    { "addressType": "ZONE", "address": "Laboni Point" },
+                                    { "addressType": "ZONE", "address": "Marine Drive" },
+                                    { "addressType": "ZONE", "address": "Jhautala" },
+                                    { "addressType": "ZONE", "address": "Bazarghata" },
+                                    { "addressType": "ZONE", "address": "Baharchhara" },
+                                    { "addressType": "ZONE", "address": "Tekpara" },
+                                    { "addressType": "ZONE", "address": "Link Road" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Ramu", "children": [{ "addressType": "ZONE", "address": "Himchari" }] },
+                            {
+                                "addressType": "AREA",
+                                "address": "Ukhiya",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Inani Beach" },
+                                    { "addressType": "ZONE", "address": "Patuartek" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Teknaf",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Saint Martin's Island" },
+                                    { "addressType": "ZONE", "address": "Shah Porir Dwip" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Chakaria" },
+                            { "addressType": "AREA", "address": "Pekua" },
+                            { "addressType": "AREA", "address": "Maheshkhali" },
+                            { "addressType": "AREA", "address": "Kutubdia" },
+                            { "addressType": "AREA", "address": "Eidgaon" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Cumilla",
+                        "children": [
+                            {
+                                "addressType": "AREA",
+                                "address": "Cumilla Adarsha Sadar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Kandirpar" },
+                                    { "addressType": "ZONE", "address": "Tomchom Bridge" },
+                                    { "addressType": "ZONE", "address": "Jhautala" },
+                                    { "addressType": "ZONE", "address": "Racecourse" },
+                                    { "addressType": "ZONE", "address": "Bagichagaon" },
+                                    { "addressType": "ZONE", "address": "Dharmapur" },
+                                    { "addressType": "ZONE", "address": "Ranir Bazar" },
+                                    { "addressType": "ZONE", "address": "Shashongacha" },
+                                    { "addressType": "ZONE", "address": "Police Line" },
+                                    { "addressType": "ZONE", "address": "Mainamati Cantonment" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Cumilla Sadar Dakshin",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Kotbari" },
+                                    { "addressType": "ZONE", "address": "Comilla University Area" },
+                                    { "addressType": "ZONE", "address": "Paduar Bazar" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Barura" },
+                            { "addressType": "AREA", "address": "Brahmanpara" },
+                            { "addressType": "AREA", "address": "Burichong" },
+                            { "addressType": "AREA", "address": "Chandina" },
+                            { "addressType": "AREA", "address": "Chauddagram" },
+                            { "addressType": "AREA", "address": "Daudkandi" },
+                            { "addressType": "AREA", "address": "Debidwar" },
+                            { "addressType": "AREA", "address": "Homna" },
+                            { "addressType": "AREA", "address": "Laksam" },
+                            { "addressType": "AREA", "address": "Lalmai" },
+                            { "addressType": "AREA", "address": "Meghna" },
+                            { "addressType": "AREA", "address": "Monohorganj" },
+                            { "addressType": "AREA", "address": "Muradnagar" },
+                            { "addressType": "AREA", "address": "Nangalkot" },
+                            { "addressType": "AREA", "address": "Titas" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Brahmanbaria",
+                        "children": [
+                            {
+                                "addressType": "AREA",
+                                "address": "Brahmanbaria Sadar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "T.A. Road" },
+                                    { "addressType": "ZONE", "address": "Kautali" },
+                                    { "addressType": "ZONE", "address": "Paikpara" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Akhaura" },
+                            { "addressType": "AREA", "address": "Ashuganj" },
+                            { "addressType": "AREA", "address": "Bancharampur" },
+                            { "addressType": "AREA", "address": "Bijoynagar" },
+                            { "addressType": "AREA", "address": "Kasba" },
+                            { "addressType": "AREA", "address": "Nabinagar" },
+                            { "addressType": "AREA", "address": "Nasirnagar" },
+                            { "addressType": "AREA", "address": "Sarail" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Chandpur",
+                        "children": [
+                            {
+                                "addressType": "AREA",
+                                "address": "Chandpur Sadar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Kalibari" },
+                                    { "addressType": "ZONE", "address": "Boro Station" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Faridganj" },
+                            { "addressType": "AREA", "address": "Haimchar" },
+                            { "addressType": "AREA", "address": "Haziganj" },
+                            { "addressType": "AREA", "address": "Kachua" },
+                            { "addressType": "AREA", "address": "Matlab Dakshin" },
+                            { "addressType": "AREA", "address": "Matlab Uttar" },
+                            { "addressType": "AREA", "address": "Shahrasti" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Feni",
+                        "children": [
+                            {
+                                "addressType": "AREA",
+                                "address": "Feni Sadar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Trunk Road" },
+                                    { "addressType": "ZONE", "address": "Mohipal" },
+                                    { "addressType": "ZONE", "address": "S.S.K Road" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Chhagalnaiya" },
+                            { "addressType": "AREA", "address": "Daganbhuiyan" },
+                            { "addressType": "AREA", "address": "Fulgazi" },
+                            { "addressType": "AREA", "address": "Parshuram" },
+                            { "addressType": "AREA", "address": "Sonagazi" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Lakshmipur",
+                        "children": [
+                            {
+                                "addressType": "AREA",
+                                "address": "Lakshmipur Sadar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Jhumur" },
+                                    { "addressType": "ZONE", "address": "Uttar Temuhani" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Kamalnagar" },
+                            { "addressType": "AREA", "address": "Raipur" },
+                            { "addressType": "AREA", "address": "Ramganj" },
+                            { "addressType": "AREA", "address": "Ramgati" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Noakhali",
+                        "children": [
+                            {
+                                "addressType": "AREA",
+                                "address": "Noakhali Sadar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Maijdee Court" },
+                                    { "addressType": "ZONE", "address": "Sonapur" },
+                                    { "addressType": "ZONE", "address": "NSTU Area" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Begumganj", "children": [{ "addressType": "ZONE", "address": "Chowmuhani" }] },
+                            { "addressType": "AREA", "address": "Chatkhil" },
+                            { "addressType": "AREA", "address": "Companiganj", "children": [{ "addressType": "ZONE", "address": "Basurhat" }] },
+                            {
+                                "addressType": "AREA",
+                                "address": "Hatiya",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Nijhum Dwip" },
+                                    { "addressType": "ZONE", "address": "Bhashan Char" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Kabirhat" },
+                            { "addressType": "AREA", "address": "Senbagh" },
+                            { "addressType": "AREA", "address": "Sonaimuri" },
+                            { "addressType": "AREA", "address": "Subarnachar" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Khagrachhari",
+                        "children": [
+                            { "addressType": "AREA", "address": "Khagrachhari Sadar", "children": [{ "addressType": "ZONE", "address": "Alutila" }] },
+                            { "addressType": "AREA", "address": "Dighinala" },
+                            { "addressType": "AREA", "address": "Guimara" },
+                            { "addressType": "AREA", "address": "Lakshmichhari" },
+                            { "addressType": "AREA", "address": "Mahalchhari" },
+                            { "addressType": "AREA", "address": "Manikchhari" },
+                            { "addressType": "AREA", "address": "Matiranga" },
+                            { "addressType": "AREA", "address": "Panchhari" },
+                            { "addressType": "AREA", "address": "Ramgarh" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Rangamati",
+                        "children": [
+                            {
+                                "addressType": "AREA",
+                                "address": "Rangamati Sadar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Reserve Bazar" },
+                                    { "addressType": "ZONE", "address": "Banarupa" },
+                                    { "addressType": "ZONE", "address": "Tabalchhari" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Baghaichhari", "children": [{ "addressType": "ZONE", "address": "Sajek Valley" }] },
+                            { "addressType": "AREA", "address": "Barkal" },
+                            { "addressType": "AREA", "address": "Belaichhari" },
+                            { "addressType": "AREA", "address": "Juraichhari" },
+                            { "addressType": "AREA", "address": "Kaptai" },
+                            { "addressType": "AREA", "address": "Kaukhali" },
+                            { "addressType": "AREA", "address": "Langadu" },
+                            { "addressType": "AREA", "address": "Naniarchar" },
+                            { "addressType": "AREA", "address": "Rajasthali" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Bandarban",
+                        "children": [
+                            {
+                                "addressType": "AREA",
+                                "address": "Bandarban Sadar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Nilachal" },
+                                    { "addressType": "ZONE", "address": "Meghla" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Alikadam" },
+                            { "addressType": "AREA", "address": "Lama" },
+                            { "addressType": "AREA", "address": "Naikhongchhari" },
+                            { "addressType": "AREA", "address": "Rowangchhari" },
+                            { "addressType": "AREA", "address": "Ruma" },
+                            { "addressType": "AREA", "address": "Thanchi", "children": [{ "addressType": "ZONE", "address": "Nilgiri" }] }
+                        ]
+                    }
+                ]
+            },
+            {
+                "addressType": "STATE",
+                "address": "Sylhet",
+                "children": [
+                    {
+                        "addressType": "CITY",
+                        "address": "Sylhet",
+                        "children": [
+                            {
+                                "addressType": "AREA",
+                                "address": "Sylhet Sadar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Zindabazar" },
+                                    { "addressType": "ZONE", "address": "Amberkhana" },
+                                    { "addressType": "ZONE", "address": "Shahjalal Upashahar" },
+                                    { "addressType": "ZONE", "address": "Sylhet Housing Estate" },
+                                    { "addressType": "ZONE", "address": "Pirmoholla" },
+                                    { "addressType": "ZONE", "address": "Kumarpara" },
+                                    { "addressType": "ZONE", "address": "Mirabazar" },
+                                    { "addressType": "ZONE", "address": "Raynagar" },
+                                    { "addressType": "ZONE", "address": "Subhanighat" },
+                                    { "addressType": "ZONE", "address": "Subidbazar" },
+                                    { "addressType": "ZONE", "address": "Tilagarh" },
+                                    { "addressType": "ZONE", "address": "Akhalia (SUST Area)" },
+                                    { "addressType": "ZONE", "address": "Shibganj" },
+                                    { "addressType": "ZONE", "address": "Sonarpara" },
+                                    { "addressType": "ZONE", "address": "Pathantula" },
+                                    { "addressType": "ZONE", "address": "Lamabazar" },
+                                    { "addressType": "ZONE", "address": "Noyasarak" },
+                                    { "addressType": "ZONE", "address": "Bondor Bazar" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Dakshin Surma",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Kadamtali (Sylhet)" },
+                                    { "addressType": "ZONE", "address": "Humayun Rashid Chattar" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Balaganj" },
+                            { "addressType": "AREA", "address": "Beanibazar" },
+                            { "addressType": "AREA", "address": "Bishwanath" },
+                            { "addressType": "AREA", "address": "Companiganj", "children": [{ "addressType": "ZONE", "address": "Sada Pathor (Bholaganj)" }] },
+                            { "addressType": "AREA", "address": "Fenchuganj" },
+                            { "addressType": "AREA", "address": "Golapganj" },
+                            {
+                                "addressType": "AREA",
+                                "address": "Gowainghat",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Jaflong" },
+                                    { "addressType": "ZONE", "address": "Ratargul" },
+                                    { "addressType": "ZONE", "address": "Bichnakandi" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Jaintiapur" },
+                            { "addressType": "AREA", "address": "Kanaighat" },
+                            { "addressType": "AREA", "address": "Osmani Nagar" },
+                            { "addressType": "AREA", "address": "Zakiganj" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Moulvibazar",
+                        "children": [
+                            {
+                                "addressType": "AREA",
+                                "address": "Moulvibazar Sadar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Court Road" },
+                                    { "addressType": "ZONE", "address": "Shamsul Huda Road" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Sreemangal",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Grand Sultan Area" },
+                                    { "addressType": "ZONE", "address": "Lawachara" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Kamalganj", "children": [{ "addressType": "ZONE", "address": "Shamshernagar" }] },
+                            { "addressType": "AREA", "address": "Kulaura" },
+                            { "addressType": "AREA", "address": "Barlekha", "children": [{ "addressType": "ZONE", "address": "Madhabkunda" }] },
+                            { "addressType": "AREA", "address": "Juri" },
+                            { "addressType": "AREA", "address": "Rajnagar" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Habiganj",
+                        "children": [
+                            { "addressType": "AREA", "address": "Habiganj Sadar" },
+                            { "addressType": "AREA", "address": "Ajmiriganj" },
+                            { "addressType": "AREA", "address": "Bahubal" },
+                            { "addressType": "AREA", "address": "Baniyachong" },
+                            { "addressType": "AREA", "address": "Chunarughat" },
+                            { "addressType": "AREA", "address": "Lakhai" },
+                            { "addressType": "AREA", "address": "Madhabpur" },
+                            { "addressType": "AREA", "address": "Nabiganj" },
+                            { "addressType": "AREA", "address": "Shayestaganj" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Sunamganj",
+                        "children": [
+                            { "addressType": "AREA", "address": "Sunamganj Sadar" },
+                            { "addressType": "AREA", "address": "Bishwamvarpur" },
+                            { "addressType": "AREA", "address": "Chhatak" },
+                            { "addressType": "AREA", "address": "Derai" },
+                            { "addressType": "AREA", "address": "Dharampasha" },
+                            { "addressType": "AREA", "address": "Dowarabazar" },
+                            { "addressType": "AREA", "address": "Jagannathpur" },
+                            { "addressType": "AREA", "address": "Jamalganj" },
+                            { "addressType": "AREA", "address": "Shantiganj" },
+                            { "addressType": "AREA", "address": "Sullah" },
+                            {
+                                "addressType": "AREA",
+                                "address": "Tahirpur",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Tanguar Haor" },
+                                    { "addressType": "ZONE", "address": "Niladri Lake" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Madhyanagar" }
+                        ]
+                    }
+                ]
+            },
+            {
+                "addressType": "STATE",
+                "address": "Rajshahi",
+                "children": [
+                    {
+                        "addressType": "CITY",
+                        "address": "Rajshahi",
+                        "children": [
+                            {
+                                "addressType": "AREA",
+                                "address": "Boalia",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Shaheb Bazar" },
+                                    { "addressType": "ZONE", "address": "Padma Residential Area" },
+                                    { "addressType": "ZONE", "address": "Uposhohor" },
+                                    { "addressType": "ZONE", "address": "Vodra" },
+                                    { "addressType": "ZONE", "address": "Sagorpara" },
+                                    { "addressType": "ZONE", "address": "Alokar More" },
+                                    { "addressType": "ZONE", "address": "Zero Point" },
+                                    { "addressType": "ZONE", "address": "Kadirganj" },
+                                    { "addressType": "ZONE", "address": "Shalbagan" },
+                                    { "addressType": "ZONE", "address": "Sopura" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Motihar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Kajla" },
+                                    { "addressType": "ZONE", "address": "Talaimari" },
+                                    { "addressType": "ZONE", "address": "Binodpur" },
+                                    { "addressType": "ZONE", "address": "RU Campus Area" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Rajpara",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Laxmipur" },
+                                    { "addressType": "ZONE", "address": "C&B More" },
+                                    { "addressType": "ZONE", "address": "Terokhadia" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Shah Makhdum" },
+                            { "addressType": "AREA", "address": "Chandrima" },
+                            { "addressType": "AREA", "address": "Kashiadanga" },
+                            { "addressType": "AREA", "address": "Katakhali" },
+                            { "addressType": "AREA", "address": "Bagha" },
+                            { "addressType": "AREA", "address": "Bagmara" },
+                            { "addressType": "AREA", "address": "Charghat" },
+                            { "addressType": "AREA", "address": "Durgapur" },
+                            { "addressType": "AREA", "address": "Godagari" },
+                            { "addressType": "AREA", "address": "Mohanpur" },
+                            { "addressType": "AREA", "address": "Paba" },
+                            { "addressType": "AREA", "address": "Puthia" },
+                            { "addressType": "AREA", "address": "Tanore" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Bogura",
+                        "children": [
+                            {
+                                "addressType": "AREA",
+                                "address": "Bogura Sadar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Satmatha" },
+                                    { "addressType": "ZONE", "address": "Jaleswaritola" },
+                                    { "addressType": "ZONE", "address": "Uposhohor" },
+                                    { "addressType": "ZONE", "address": "Shatani" },
+                                    { "addressType": "ZONE", "address": "Banani (Bogura)" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Adamdighi", "children": [{ "addressType": "ZONE", "address": "Santahar" }] },
+                            { "addressType": "AREA", "address": "Dhunat" },
+                            { "addressType": "AREA", "address": "Dhupchanchia" },
+                            { "addressType": "AREA", "address": "Gabtali" },
+                            { "addressType": "AREA", "address": "Kahaloo" },
+                            { "addressType": "AREA", "address": "Nandigram" },
+                            { "addressType": "AREA", "address": "Sariakandi" },
+                            { "addressType": "AREA", "address": "Shajahanpur" },
+                            { "addressType": "AREA", "address": "Sherpur" },
+                            { "addressType": "AREA", "address": "Shibganj", "children": [{ "addressType": "ZONE", "address": "Mahasthangarh" }] },
+                            { "addressType": "AREA", "address": "Sonatola" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Pabna",
+                        "children": [
+                            {
+                                "addressType": "AREA",
+                                "address": "Pabna Sadar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Abdul Hamid Road" },
+                                    { "addressType": "ZONE", "address": "PUST Area" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Atgharia" },
+                            { "addressType": "AREA", "address": "Bera" },
+                            { "addressType": "AREA", "address": "Bhangura" },
+                            { "addressType": "AREA", "address": "Chatmohar" },
+                            { "addressType": "AREA", "address": "Faridpur" },
+                            { "addressType": "AREA", "address": "Ishwardi", "children": [{ "addressType": "ZONE", "address": "Rooppur" }] },
+                            { "addressType": "AREA", "address": "Santhia" },
+                            { "addressType": "AREA", "address": "Sujanagar" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Sirajganj",
+                        "children": [
+                            { "addressType": "AREA", "address": "Sirajganj Sadar" },
+                            { "addressType": "AREA", "address": "Belkuchi" },
+                            { "addressType": "AREA", "address": "Chauhali" },
+                            { "addressType": "AREA", "address": "Kamarkhanda" },
+                            { "addressType": "AREA", "address": "Kazipur" },
+                            { "addressType": "AREA", "address": "Raiganj" },
+                            { "addressType": "AREA", "address": "Shahjadpur" },
+                            { "addressType": "AREA", "address": "Tarash" },
+                            { "addressType": "AREA", "address": "Ullahpara" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Natore",
+                        "children": [
+                            { "addressType": "AREA", "address": "Natore Sadar" },
+                            { "addressType": "AREA", "address": "Bagatipara" },
+                            { "addressType": "AREA", "address": "Baraigram" },
+                            { "addressType": "AREA", "address": "Gurudaspur" },
+                            { "addressType": "AREA", "address": "Lalpur" },
+                            { "addressType": "AREA", "address": "Naldanga" },
+                            { "addressType": "AREA", "address": "Singra" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Naogaon",
+                        "children": [
+                            { "addressType": "AREA", "address": "Naogaon Sadar" },
+                            { "addressType": "AREA", "address": "Atrai" },
+                            { "addressType": "AREA", "address": "Badalgachhi" },
+                            { "addressType": "AREA", "address": "Dhamoirhat" },
+                            { "addressType": "AREA", "address": "Manda" },
+                            { "addressType": "AREA", "address": "Mohadevpur" },
+                            { "addressType": "AREA", "address": "Niamatpur" },
+                            { "addressType": "AREA", "address": "Patnitala" },
+                            { "addressType": "AREA", "address": "Porsha" },
+                            { "addressType": "AREA", "address": "Raninagar" },
+                            { "addressType": "AREA", "address": "Sapahar" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Chapainawabganj",
+                        "children": [
+                            { "addressType": "AREA", "address": "Chapainawabganj Sadar" },
+                            { "addressType": "AREA", "address": "Bholahat" },
+                            { "addressType": "AREA", "address": "Gomastapur" },
+                            { "addressType": "AREA", "address": "Nachole" },
+                            { "addressType": "AREA", "address": "Shibganj" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Joypurhat",
+                        "children": [
+                            { "addressType": "AREA", "address": "Joypurhat Sadar" },
+                            { "addressType": "AREA", "address": "Akkelpur" },
+                            { "addressType": "AREA", "address": "Kalai" },
+                            { "addressType": "AREA", "address": "Khetlal" },
+                            { "addressType": "AREA", "address": "Panchbibi" }
+                        ]
+                    }
+                ]
+            },
+            {
+                "addressType": "STATE",
+                "address": "Khulna",
+                "children": [
+                    {
+                        "addressType": "CITY",
+                        "address": "Khulna",
+                        "children": [
+                            {
+                                "addressType": "AREA",
+                                "address": "Khulna Sadar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Shib Bari" },
+                                    { "addressType": "ZONE", "address": "Nirala R/A" },
+                                    { "addressType": "ZONE", "address": "Royal More" },
+                                    { "addressType": "ZONE", "address": "KDA Avenue" },
+                                    { "addressType": "ZONE", "address": "Munshipara" },
+                                    { "addressType": "ZONE", "address": "Hazi Mohshin Road" },
+                                    { "addressType": "ZONE", "address": "Tutpara" },
+                                    { "addressType": "ZONE", "address": "Moylapota" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Sonadanga",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Sonadanga R/A" },
+                                    { "addressType": "ZONE", "address": "Boyra" },
+                                    { "addressType": "ZONE", "address": "Gollamari (KU Area)" }
+                                ]
+                            },
+                            {
+                                "addressType": "AREA",
+                                "address": "Khalishpur",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Mujgunni R/A" },
+                                    { "addressType": "ZONE", "address": "New Market (Khalishpur)" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Daulatpur", "children": [{ "addressType": "ZONE", "address": "BL College Area" }] },
+                            {
+                                "addressType": "AREA",
+                                "address": "Khan Jahan Ali",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Fulbari Gate (KUET Area)" },
+                                    { "addressType": "ZONE", "address": "Shiromoni" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Batiaghata" },
+                            { "addressType": "AREA", "address": "Dacope" },
+                            { "addressType": "AREA", "address": "Dighalia" },
+                            { "addressType": "AREA", "address": "Dumuria" },
+                            { "addressType": "AREA", "address": "Koyra" },
+                            { "addressType": "AREA", "address": "Paikgachha" },
+                            { "addressType": "AREA", "address": "Phultala" },
+                            { "addressType": "AREA", "address": "Rupsha" },
+                            { "addressType": "AREA", "address": "Terokhada" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Jashore",
+                        "children": [
+                            {
+                                "addressType": "AREA",
+                                "address": "Jashore Sadar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Chanchra" },
+                                    { "addressType": "ZONE", "address": "Daratana" },
+                                    { "addressType": "ZONE", "address": "JUST Area" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Abhaynagar", "children": [{ "addressType": "ZONE", "address": "Noapara" }] },
+                            { "addressType": "AREA", "address": "Bagherpara" },
+                            { "addressType": "AREA", "address": "Chaugachha" },
+                            { "addressType": "AREA", "address": "Jhikargachha" },
+                            { "addressType": "AREA", "address": "Keshabpur" },
+                            { "addressType": "AREA", "address": "Manirampur" },
+                            { "addressType": "AREA", "address": "Sharsha", "children": [{ "addressType": "ZONE", "address": "Benapole" }] }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Satkhira",
+                        "children": [
+                            { "addressType": "AREA", "address": "Satkhira Sadar" },
+                            { "addressType": "AREA", "address": "Assasuni" },
+                            { "addressType": "AREA", "address": "Debhata" },
+                            { "addressType": "AREA", "address": "Kalaroa" },
+                            { "addressType": "AREA", "address": "Kaliganj" },
+                            { "addressType": "AREA", "address": "Shyamnagar", "children": [{ "addressType": "ZONE", "address": "Munshiganj (Sundarbans)" }] },
+                            { "addressType": "AREA", "address": "Tala" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Bagerhat",
+                        "children": [
+                            { "addressType": "AREA", "address": "Bagerhat Sadar" },
+                            { "addressType": "AREA", "address": "Chitalmari" },
+                            { "addressType": "AREA", "address": "Fakirhat" },
+                            { "addressType": "AREA", "address": "Kachua" },
+                            { "addressType": "AREA", "address": "Mollahat" },
+                            { "addressType": "AREA", "address": "Mongla" },
+                            { "addressType": "AREA", "address": "Morrelganj" },
+                            { "addressType": "AREA", "address": "Rampal" },
+                            { "addressType": "AREA", "address": "Sarankhola" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Kushtia",
+                        "children": [
+                            {
+                                "addressType": "AREA",
+                                "address": "Kushtia Sadar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Majampur" },
+                                    { "addressType": "ZONE", "address": "Courtpara" },
+                                    { "addressType": "ZONE", "address": "IU Campus Area" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Bheramara" },
+                            { "addressType": "AREA", "address": "Daulatpur" },
+                            { "addressType": "AREA", "address": "Khoksa" },
+                            { "addressType": "AREA", "address": "Kumarkhali" },
+                            { "addressType": "AREA", "address": "Mirpur" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Jhenaidah",
+                        "children": [
+                            { "addressType": "AREA", "address": "Jhenaidah Sadar" },
+                            { "addressType": "AREA", "address": "Harinakunda" },
+                            { "addressType": "AREA", "address": "Kaliganj" },
+                            { "addressType": "AREA", "address": "Kotchandpur" },
+                            { "addressType": "AREA", "address": "Maheshpur" },
+                            { "addressType": "AREA", "address": "Shailkupa" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Magura",
+                        "children": [
+                            { "addressType": "AREA", "address": "Magura Sadar" },
+                            { "addressType": "AREA", "address": "Mohammadpur" },
+                            { "addressType": "AREA", "address": "Shalikha" },
+                            { "addressType": "AREA", "address": "Sreepur" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Narail",
+                        "children": [
+                            { "addressType": "AREA", "address": "Narail Sadar" },
+                            { "addressType": "AREA", "address": "Kalia" },
+                            { "addressType": "AREA", "address": "Lohagara" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Chuadanga",
+                        "children": [
+                            { "addressType": "AREA", "address": "Chuadanga Sadar" },
+                            { "addressType": "AREA", "address": "Alamdanga" },
+                            { "addressType": "AREA", "address": "Damurhuda" },
+                            { "addressType": "AREA", "address": "Jibannagar" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Meherpur",
+                        "children": [
+                            { "addressType": "AREA", "address": "Meherpur Sadar" },
+                            { "addressType": "AREA", "address": "Gangni" },
+                            { "addressType": "AREA", "address": "Mujibnagar" }
+                        ]
+                    }
+                ]
+            },
+            {
+                "addressType": "STATE",
+                "address": "Barishal",
+                "children": [
+                    {
+                        "addressType": "CITY",
+                        "address": "Barishal",
+                        "children": [
+                            {
+                                "addressType": "AREA",
+                                "address": "Barishal Sadar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Sadar Road" },
+                                    { "addressType": "ZONE", "address": "Bogra Road" },
+                                    { "addressType": "ZONE", "address": "North Alekanda" },
+                                    { "addressType": "ZONE", "address": "South Alekanda" },
+                                    { "addressType": "ZONE", "address": "Nathullabad" },
+                                    { "addressType": "ZONE", "address": "Rupatali" },
+                                    { "addressType": "ZONE", "address": "Sagardi" },
+                                    { "addressType": "ZONE", "address": "Kawnia" },
+                                    { "addressType": "ZONE", "address": "Banglabazar" },
+                                    { "addressType": "ZONE", "address": "C&B Road" },
+                                    { "addressType": "ZONE", "address": "Kashipur" },
+                                    { "addressType": "ZONE", "address": "BU Campus Area" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Agailjhara" },
+                            { "addressType": "AREA", "address": "Babuganj" },
+                            { "addressType": "AREA", "address": "Bakerganj" },
+                            { "addressType": "AREA", "address": "Banaripara" },
+                            { "addressType": "AREA", "address": "Gournadi" },
+                            { "addressType": "AREA", "address": "Hizla" },
+                            { "addressType": "AREA", "address": "Mehendiganj" },
+                            { "addressType": "AREA", "address": "Muladi" },
+                            { "addressType": "AREA", "address": "Wazirpur" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Patuakhali",
+                        "children": [
+                            { "addressType": "AREA", "address": "Patuakhali Sadar" },
+                            { "addressType": "AREA", "address": "Bauphal" },
+                            { "addressType": "AREA", "address": "Dashmina" },
+                            { "addressType": "AREA", "address": "Dumki", "children": [{ "addressType": "ZONE", "address": "PSTU Campus Area" }] },
+                            { "addressType": "AREA", "address": "Galachipa" },
+                            {
+                                "addressType": "AREA",
+                                "address": "Kalapara",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Kuakata" },
+                                    { "addressType": "ZONE", "address": "Lebur Char" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Mirzaganj" },
+                            { "addressType": "AREA", "address": "Rangabali" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Bhola",
+                        "children": [
+                            { "addressType": "AREA", "address": "Bhola Sadar" },
+                            { "addressType": "AREA", "address": "Burhanuddin" },
+                            { "addressType": "AREA", "address": "Char Fasson" },
+                            { "addressType": "AREA", "address": "Daulatkhan" },
+                            { "addressType": "AREA", "address": "Lalmohan" },
+                            { "addressType": "AREA", "address": "Manpura" },
+                            { "addressType": "AREA", "address": "Tazumuddin" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Pirojpur",
+                        "children": [
+                            { "addressType": "AREA", "address": "Pirojpur Sadar" },
+                            { "addressType": "AREA", "address": "Bhandaria" },
+                            { "addressType": "AREA", "address": "Indurkani" },
+                            { "addressType": "AREA", "address": "Kawkhali" },
+                            { "addressType": "AREA", "address": "Mathbaria" },
+                            { "addressType": "AREA", "address": "Nazirpur" },
+                            { "addressType": "AREA", "address": "Nesarabad" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Barguna",
+                        "children": [
+                            { "addressType": "AREA", "address": "Barguna Sadar" },
+                            { "addressType": "AREA", "address": "Amtali" },
+                            { "addressType": "AREA", "address": "Bamna" },
+                            { "addressType": "AREA", "address": "Betagi" },
+                            { "addressType": "AREA", "address": "Patharghata" },
+                            { "addressType": "AREA", "address": "Taltali" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Jhalokati",
+                        "children": [
+                            { "addressType": "AREA", "address": "Jhalokati Sadar" },
+                            { "addressType": "AREA", "address": "Kathalia" },
+                            { "addressType": "AREA", "address": "Nalchity" },
+                            { "addressType": "AREA", "address": "Rajapur" }
+                        ]
+                    }
+                ]
+            },
+            {
+                "addressType": "STATE",
+                "address": "Rangpur",
+                "children": [
+                    {
+                        "addressType": "CITY",
+                        "address": "Rangpur",
+                        "children": [
+                            {
+                                "addressType": "AREA",
+                                "address": "Rangpur Sadar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Jahaj Company More" },
+                                    { "addressType": "ZONE", "address": "Dhap" },
+                                    { "addressType": "ZONE", "address": "Shalbon" },
+                                    { "addressType": "ZONE", "address": "Payra Chattar" },
+                                    { "addressType": "ZONE", "address": "Central Road" },
+                                    { "addressType": "ZONE", "address": "Jail Road" },
+                                    { "addressType": "ZONE", "address": "Collectorate Colony" },
+                                    { "addressType": "ZONE", "address": "Modern More" },
+                                    { "addressType": "ZONE", "address": "Lalbagh (BRUR Area)" },
+                                    { "addressType": "ZONE", "address": "Tajhat" },
+                                    { "addressType": "ZONE", "address": "Medical More" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Badarganj" },
+                            { "addressType": "AREA", "address": "Gangachara" },
+                            { "addressType": "AREA", "address": "Kaunia" },
+                            { "addressType": "AREA", "address": "Mithapukur" },
+                            { "addressType": "AREA", "address": "Pirgachha" },
+                            { "addressType": "AREA", "address": "Pirganj" },
+                            { "addressType": "AREA", "address": "Taraganj" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Dinajpur",
+                        "children": [
+                            {
+                                "addressType": "AREA",
+                                "address": "Dinajpur Sadar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Goneshtola" },
+                                    { "addressType": "ZONE", "address": "Munshipara" },
+                                    { "addressType": "ZONE", "address": "HSTU Campus Area" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Birampur" },
+                            { "addressType": "AREA", "address": "Birganj" },
+                            { "addressType": "AREA", "address": "Biral" },
+                            { "addressType": "AREA", "address": "Bochaganj" },
+                            { "addressType": "AREA", "address": "Chirirbandar" },
+                            { "addressType": "AREA", "address": "Fulbari" },
+                            { "addressType": "AREA", "address": "Ghoraghat" },
+                            { "addressType": "AREA", "address": "Hakimpur", "children": [{ "addressType": "ZONE", "address": "Hili" }] },
+                            { "addressType": "AREA", "address": "Kaharole" },
+                            { "addressType": "AREA", "address": "Khansama" },
+                            { "addressType": "AREA", "address": "Nawabganj" },
+                            { "addressType": "AREA", "address": "Parbatipur" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Gaibandha",
+                        "children": [
+                            { "addressType": "AREA", "address": "Gaibandha Sadar" },
+                            { "addressType": "AREA", "address": "Fulchhari" },
+                            { "addressType": "AREA", "address": "Gobindaganj" },
+                            { "addressType": "AREA", "address": "Palashbari" },
+                            { "addressType": "AREA", "address": "Sadullapur" },
+                            { "addressType": "AREA", "address": "Saghata" },
+                            { "addressType": "AREA", "address": "Sundarganj" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Kurigram",
+                        "children": [
+                            { "addressType": "AREA", "address": "Kurigram Sadar" },
+                            { "addressType": "AREA", "address": "Bhurungamari" },
+                            { "addressType": "AREA", "address": "Char Rajibpur" },
+                            { "addressType": "AREA", "address": "Chilmari" },
+                            { "addressType": "AREA", "address": "Nageshwari" },
+                            { "addressType": "AREA", "address": "Phulbari" },
+                            { "addressType": "AREA", "address": "Rajarhat" },
+                            { "addressType": "AREA", "address": "Raumari" },
+                            { "addressType": "AREA", "address": "Ulipur" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Lalmonirhat",
+                        "children": [
+                            { "addressType": "AREA", "address": "Lalmonirhat Sadar" },
+                            { "addressType": "AREA", "address": "Aditmari" },
+                            { "addressType": "AREA", "address": "Hatibandha" },
+                            { "addressType": "AREA", "address": "Kaliganj" },
+                            { "addressType": "AREA", "address": "Patgram" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Nilphamari",
+                        "children": [
+                            { "addressType": "AREA", "address": "Nilphamari Sadar" },
+                            { "addressType": "AREA", "address": "Dimla" },
+                            { "addressType": "AREA", "address": "Domar" },
+                            { "addressType": "AREA", "address": "Jaldhaka" },
+                            { "addressType": "AREA", "address": "Kishoreganj" },
+                            { "addressType": "AREA", "address": "Saidpur" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Panchagarh",
+                        "children": [
+                            { "addressType": "AREA", "address": "Panchagarh Sadar" },
+                            { "addressType": "AREA", "address": "Atwari" },
+                            { "addressType": "AREA", "address": "Boda" },
+                            { "addressType": "AREA", "address": "Debiganj" },
+                            { "addressType": "AREA", "address": "Tetulia" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Thakurgaon",
+                        "children": [
+                            { "addressType": "AREA", "address": "Thakurgaon Sadar" },
+                            { "addressType": "AREA", "address": "Baliadangi" },
+                            { "addressType": "AREA", "address": "Bhulli" },
+                            { "addressType": "AREA", "address": "Haripur" },
+                            { "addressType": "AREA", "address": "Pirganj" },
+                            { "addressType": "AREA", "address": "Ranisankail" },
+                            { "addressType": "AREA", "address": "Ruhia" }
+                        ]
+                    }
+                ]
+            },
+            {
+                "addressType": "STATE",
+                "address": "Mymensingh",
+                "children": [
+                    {
+                        "addressType": "CITY",
+                        "address": "Mymensingh",
+                        "children": [
+                            {
+                                "addressType": "AREA",
+                                "address": "Mymensingh Sadar",
+                                "children": [
+                                    { "addressType": "ZONE", "address": "Ganginarpar" },
+                                    { "addressType": "ZONE", "address": "Town Hall" },
+                                    { "addressType": "ZONE", "address": "Charpara" },
+                                    { "addressType": "ZONE", "address": "Maskanda" },
+                                    { "addressType": "ZONE", "address": "Kachari Ghat" },
+                                    { "addressType": "ZONE", "address": "Sankipara" },
+                                    { "addressType": "ZONE", "address": "Kristopur" },
+                                    { "addressType": "ZONE", "address": "Akua" },
+                                    { "addressType": "ZONE", "address": "Kewatkhali" },
+                                    { "addressType": "ZONE", "address": "BAU Campus Area" }
+                                ]
+                            },
+                            { "addressType": "AREA", "address": "Bhaluka" },
+                            { "addressType": "AREA", "address": "Dhobaura" },
+                            { "addressType": "AREA", "address": "Fulbaria" },
+                            { "addressType": "AREA", "address": "Gafargaon" },
+                            { "addressType": "AREA", "address": "Gouripur" },
+                            { "addressType": "AREA", "address": "Haluaghat" },
+                            { "addressType": "AREA", "address": "Ishwarganj" },
+                            { "addressType": "AREA", "address": "Muktagacha" },
+                            { "addressType": "AREA", "address": "Nandail" },
+                            { "addressType": "AREA", "address": "Phulpur" },
+                            { "addressType": "AREA", "address": "Tarakanda" },
+                            { "addressType": "AREA", "address": "Trishal", "children": [{ "addressType": "ZONE", "address": "JKKNIU Campus Area" }] }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Jamalpur",
+                        "children": [
+                            { "addressType": "AREA", "address": "Jamalpur Sadar" },
+                            { "addressType": "AREA", "address": "Baksiganj" },
+                            { "addressType": "AREA", "address": "Dewanganj" },
+                            { "addressType": "AREA", "address": "Islampur" },
+                            { "addressType": "AREA", "address": "Madarganj" },
+                            { "addressType": "AREA", "address": "Melandaha" },
+                            { "addressType": "AREA", "address": "Sarishabari" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Netrokona",
+                        "children": [
+                            { "addressType": "AREA", "address": "Netrokona Sadar" },
+                            { "addressType": "AREA", "address": "Atpara" },
+                            { "addressType": "AREA", "address": "Barhatta" },
+                            { "addressType": "AREA", "address": "Durgapur", "children": [{ "addressType": "ZONE", "address": "Birishiri" }] },
+                            { "addressType": "AREA", "address": "Kalmakanda" },
+                            { "addressType": "AREA", "address": "Kendua" },
+                            { "addressType": "AREA", "address": "Khaliajuri" },
+                            { "addressType": "AREA", "address": "Madan" },
+                            { "addressType": "AREA", "address": "Mohanganj" },
+                            { "addressType": "AREA", "address": "Purbadhala" }
+                        ]
+                    },
+                    {
+                        "addressType": "CITY",
+                        "address": "Sherpur",
+                        "children": [
+                            { "addressType": "AREA", "address": "Sherpur Sadar" },
+                            { "addressType": "AREA", "address": "Jhenaigati" },
+                            { "addressType": "AREA", "address": "Nakla" },
+                            { "addressType": "AREA", "address": "Nalitabari" },
+                            { "addressType": "AREA", "address": "Sreebardi" }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+]

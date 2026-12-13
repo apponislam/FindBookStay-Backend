@@ -4,7 +4,7 @@ import ApiError from "../../../errors/ApiError";
 import { IAddress } from "./address.interface";
 import { AddressModel } from "./address.model";
 
-const createAddress = async (data: Partial<IAddress>) => {
+const createAddress = async (data: Partial<IAddress>, userId?: string) => {
     if (!data.address || !data.addressType) {
         throw new ApiError(httpStatus.BAD_REQUEST, "Please provide both the address name and a valid address type.");
     }
@@ -20,11 +20,20 @@ const createAddress = async (data: Partial<IAddress>) => {
         }
     }
 
+    const userObjectId = userId && Types.ObjectId.isValid(userId) ? new Types.ObjectId(userId) : null;
+
     const address = await AddressModel.create({
         addressType: data.addressType.toUpperCase() as any,
         address: data.address,
         upperLevelAddress: data.upperLevelAddress || null,
+        addedBy: userObjectId,
+        modifiedBy: userObjectId,
     });
+
+    await address.populate([
+        { path: "addedBy", select: "name email role profileImage" },
+        { path: "modifiedBy", select: "name email role profileImage" },
+    ]);
 
     return address;
 };
@@ -57,6 +66,8 @@ const getAllAddresses = async (query: any) => {
                 select: "address addressType upperLevelAddress",
             },
         })
+        .populate("addedBy", "name email role profileImage")
+        .populate("modifiedBy", "name email role profileImage")
         .sort({ createdAt: -1 })
         .lean();
 
@@ -68,14 +79,17 @@ const getAddressById = async (id: string) => {
         throw new ApiError(httpStatus.BAD_REQUEST, "The requested address ID is invalid.");
     }
 
-    const address = await AddressModel.findById(id).populate({
-        path: "upperLevelAddress",
-        select: "address addressType upperLevelAddress",
-        populate: {
+    const address = await AddressModel.findById(id)
+        .populate({
             path: "upperLevelAddress",
             select: "address addressType upperLevelAddress",
-        },
-    });
+            populate: {
+                path: "upperLevelAddress",
+                select: "address addressType upperLevelAddress",
+            },
+        })
+        .populate("addedBy", "name email role profileImage")
+        .populate("modifiedBy", "name email role profileImage");
 
     if (!address) {
         throw new ApiError(httpStatus.NOT_FOUND, "No address found matching this ID.");
@@ -150,7 +164,7 @@ const getParentsByAddressId = async (id: string) => {
     return breadcrumbs;
 };
 
-const updateAddress = async (id: string, data: Partial<IAddress>) => {
+const updateAddress = async (id: string, data: Partial<IAddress>, userId?: string) => {
     if (!Types.ObjectId.isValid(id)) {
         throw new ApiError(httpStatus.BAD_REQUEST, "The requested address ID is invalid.");
     }
@@ -170,18 +184,28 @@ const updateAddress = async (id: string, data: Partial<IAddress>) => {
         }
     }
 
-    if (data.addressType) {
-        data.addressType = data.addressType.toUpperCase() as any;
+    const { addedBy: _ignoredAddedBy, ...safeData } = data;
+    const updatePayload: Record<string, any> = { ...safeData };
+
+    if (updatePayload.addressType) {
+        updatePayload.addressType = String(updatePayload.addressType).toUpperCase();
+    }
+
+    if (userId && Types.ObjectId.isValid(userId)) {
+        updatePayload.modifiedBy = new Types.ObjectId(userId);
     }
 
     const updated = await AddressModel.findByIdAndUpdate(
         id,
-        { $set: data },
+        { $set: updatePayload },
         { returnDocument: "after", runValidators: true }
-    ).populate({
-        path: "upperLevelAddress",
-        select: "address addressType upperLevelAddress",
-    });
+    )
+        .populate({
+            path: "upperLevelAddress",
+            select: "address addressType upperLevelAddress",
+        })
+        .populate("addedBy", "name email role profileImage")
+        .populate("modifiedBy", "name email role profileImage");
 
     if (!updated) {
         throw new ApiError(httpStatus.NOT_FOUND, "No address found matching this ID to update.");

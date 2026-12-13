@@ -5,7 +5,8 @@ import sendResponse from "../../../utils/sendResponse";
 import { addressServices } from "./address.services";
 
 const createAddress = catchAsync(async (req: Request, res: Response) => {
-    const result = await addressServices.createAddress(req.body);
+    const userId = (req.user as any)?._id?.toString();
+    const result = await addressServices.createAddress(req.body, userId);
 
     sendResponse(res, {
         statusCode: httpStatus.CREATED,
@@ -75,7 +76,8 @@ const getParentsByAddressId = catchAsync(async (req: Request, res: Response) => 
 
 const updateAddress = catchAsync(async (req: Request, res: Response) => {
     const id = req.params.id as string;
-    const result = await addressServices.updateAddress(id, req.body);
+    const userId = (req.user as any)?._id?.toString();
+    const result = await addressServices.updateAddress(id, req.body, userId);
 
     sendResponse(res, {
         statusCode: httpStatus.OK,

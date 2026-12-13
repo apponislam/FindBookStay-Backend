@@ -23,6 +23,16 @@ const AddressSchema = new Schema<IAddress>(
             ref: "Address",
             default: null,
         },
+        addedBy: {
+            type: Schema.Types.ObjectId,
+            ref: "User",
+            default: null,
+        },
+        modifiedBy: {
+            type: Schema.Types.ObjectId,
+            ref: "User",
+            default: null,
+        },
     },
     {
         timestamps: true,

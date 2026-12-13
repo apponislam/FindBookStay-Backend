@@ -7,6 +7,7 @@ import http from "http";
 import config from "./app/config";
 import { seedAdmin } from "./app/modules/auth/auth.seed";
 import { seedSiteSettings } from "./app/modules/siteSettings/siteSettings.seed";
+import { seedAddresses } from "./app/modules/address/address.seed";
 import { initJobs, stopJobs } from "./app/jobs";
 import { initSocket } from "./utils/socket";
 
@@ -20,8 +21,9 @@ async function main() {
         server = http.createServer(app);
         initSocket(server);
 
-        seedAdmin();
-        seedSiteSettings();
+        await seedAdmin();
+        await seedSiteSettings();
+        await seedAddresses();
         initJobs();
 
         server.listen(Number(config.port), config.ip, () => {
